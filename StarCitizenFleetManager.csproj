@@ -1,0 +1,67 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- WPF owns DPI awareness via the manifest; WinForms is used only for NotifyIcon. -->
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>StarCitizenFleetManager</RootNamespace>
+    <AssemblyName>StarCitizenFleetManager</AssemblyName>
+    <AssemblyTitle>星伴</AssemblyTitle>
+    <Product>星伴</Product>
+    <Description>STAR CITIZEN COMPANION</Description>
+    <Version>4.4.0</Version>
+    <AssemblyVersion>4.4.0.0</AssemblyVersion>
+    <FileVersion>4.4.0.0</FileVersion>
+    <InformationalVersion>4.4.0</InformationalVersion>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>false</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>false</EnableCompressionInSingleFile>
+    <PublishTrimmed>false</PublishTrimmed>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <DefaultItemExcludes>$(DefaultItemExcludes);**/obj/**;**/bin/**;obj-fresh/**;obj-verify/**;bin-verify/**</DefaultItemExcludes>
+    <ApplicationIcon>Resources\FleetManagerIcon-v2.ico</ApplicationIcon>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+    <DefineConstants>$(DefineConstants);STARCOMPANION_DEV</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Resources\FleetManagerIcon-v2.png" />
+    <Resource Include="Resources\FleetManagerIcon-v2.ico" />
+    <Resource Include="Resources\FleetManagerMark-Command.png" />
+    <Resource Include="Resources\FleetManagerMark-Pink.png" />
+    <Resource Include="Resources\FleetManagerMark-GoldBlue.png" />
+    <Resource Include="Resources\ClockBurst120.png" />
+    <Resource Include="Resources\FleetMissileReference.png" />
+    <Resource Include="Resources\FleetHullReference.png" />
+    <Resource Include="Resources\BrandLogos\*.png" />
+    <Resource Include="Games\DinoJump\Assets\*.png" Exclude="Games\DinoJump\Assets\restart.png" />
+    <Content Include="Resources\Fonts\Alibaba\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="Resources\Notices\*" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Data\ship-catalog.json" LogicalName="StarCitizenFleetManager.Data.ship-catalog.json" />
+    <EmbeddedResource Include="Data\location-catalog.json" LogicalName="StarCitizenFleetManager.Data.location-catalog.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="SkiaSharp" Version="3.119.4" />
+    <PackageReference Include="Cryptolens.Licensing" Version="4.0.54" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Remove="System.Drawing" />
+    <Using Remove="System.Windows.Forms" />
+  </ItemGroup>
+  <Target Name="RenamePublishedApp" AfterTargets="Publish">
+    <Copy SourceFiles="$(PublishDir)StarCitizenFleetManager.exe" DestinationFiles="$(PublishDir)星伴.exe" Condition="Exists('$(PublishDir)StarCitizenFleetManager.exe')" />
+    <Delete Files="$(PublishDir)StarCitizenFleetManager.exe" />
+  </Target>
+</Project>
+
+
+
+

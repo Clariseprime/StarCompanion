@@ -1,0 +1,20 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.starcompanion.minesweeper'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.starcompanion.minesweeper'
+        minSdk 23
+        targetSdk 35
+        versionCode 18
+        versionName '0.18'
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.18.0'
+}

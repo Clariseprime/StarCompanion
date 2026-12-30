@@ -1,0 +1,4 @@
+This application includes image assets derived from the Chromium Dinosaur game.
+Upstream source: https://chromium.googlesource.com/chromium/src/+/refs/heads/main/components/neterror/resources/images/
+Sprite definitions: https://chromium.googlesource.com/chromium/src/+/refs/heads/main/components/neterror/resources/dino_game/offline_sprite_definitions.ts
+The game UI does not display Google or Chrome branding. The applicable BSD 3-Clause license is included in Chromium-Dino-LICENSE.txt.

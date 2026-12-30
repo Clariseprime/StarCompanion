@@ -1,0 +1,26 @@
+<Window x:Class="StarCitizenFleetManager.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:typography="clr-namespace:StarCitizenFleetManager.Resources"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="星伴"
+        Icon="/StarCitizenFleetManager;component/Resources/FleetManagerIcon-v2.png"
+        Width="1180" Height="760" MinWidth="900" MinHeight="600"
+        WindowStyle="None" ResizeMode="CanResize" AllowsTransparency="False"
+        ShowActivated="True" ShowInTaskbar="True"
+        WindowStartupLocation="CenterScreen"
+        Background="#081321"
+        Foreground="#F2F5F6"
+        FontFamily="{StaticResource InterfaceFontFamily}"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="{x:Static typography:InterfaceTypography.InterfaceFormattingMode}"
+        TextOptions.TextRenderingMode="{x:Static typography:InterfaceTypography.InterfaceRenderingMode}"
+        TextOptions.TextHintingMode="Fixed">
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="76" ResizeBorderThickness="8" GlassFrameThickness="0" CornerRadius="18" UseAeroCaptionButtons="False" />
+    </shell:WindowChrome.WindowChrome>
+    <Grid x:Name="Root" />
+</Window>
+
+

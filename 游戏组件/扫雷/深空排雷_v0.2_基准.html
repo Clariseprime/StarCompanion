@@ -1,0 +1,1284 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e7eeea">
+  <meta name="application-version" content="0.2">
+  <title>深空排雷 v0.2 · 离线可玩版</title>
+    <style>
+    :root { color-scheme: light; font-family: "Segoe UI", "Microsoft YaHei", sans-serif; background: #e7eeea; color: #18343a; }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+    body { background: #e7eeea; }
+    main { width: min(100% - 20px, 1450px); height: 100dvh; margin: 0 auto; padding: 8px 0; }
+    star-minesweeper { display: block; width: 100%; height: 100%; }
+  </style>
+  <script>
+/* Star Companion Minesweeper engine. No runtime dependencies. */
+(function (root) {
+  'use strict';
+
+  const DIRECTIONS = [
+    [-1, -1], [-1, 0], [-1, 1],
+    [0, -1],            [0, 1],
+    [1, -1],  [1, 0],   [1, 1],
+  ];
+
+  function integer(value, fallback) {
+    const parsed = Number(value);
+    return Number.isFinite(parsed) ? Math.floor(parsed) : fallback;
+  }
+
+  class MinesweeperEngine {
+    constructor(options = {}) {
+      this.random = typeof options.random === 'function' ? options.random : Math.random;
+      this.reset(options);
+    }
+
+    reset(options = {}) {
+      const rows = Math.max(5, Math.min(30, integer(options.rows, this.rows || 9)));
+      const columns = Math.max(5, Math.min(40, integer(options.columns, this.columns || 9)));
+      const area = rows * columns;
+      const safeZone = Math.min(9, area);
+      const maxMines = Math.max(1, area - safeZone);
+      const mines = Math.max(1, Math.min(maxMines, integer(options.mines, this.mines || 10)));
+
+      this.rows = rows;
+      this.columns = columns;
+      this.mines = mines;
+      const requestedCornerWeight = Number(options.cornerMineWeight);
+      this.cornerMineWeight = Number.isFinite(requestedCornerWeight)
+        ? Math.max(0.05, Math.min(1, requestedCornerWeight))
+        : this.cornerMineWeight ?? 0.25;
+      this.firstClickSafe = options.firstClickSafe !== false;
+      this.cells = Array.from({ length: area }, (_, index) => ({
+        row: Math.floor(index / columns),
+        column: index % columns,
+        mine: false,
+        value: 0,
+        revealed: false,
+        marker: '',
+        exploded: false,
+      }));
+      this.phase = 'ready';
+      this.flags = 0;
+      this.revealedSafe = 0;
+      this.moves = 0;
+      this.startedAt = null;
+      this.finishedAt = null;
+      this._generated = false;
+      return this.getSnapshot();
+    }
+
+    get remaining() {
+      return this.mines - this.flags;
+    }
+
+    get generated() {
+      return this._generated;
+    }
+
+    getClickableCellsNear(row, column, radius = 1) {
+      if (!this._generated || this.phase !== 'playing') return null;
+      const centerRow = Math.max(0, Math.min(this.rows - 1, integer(row, 0)));
+      const centerColumn = Math.max(0, Math.min(this.columns - 1, integer(column, 0)));
+      const range = Math.max(0, Math.min(2, integer(radius, 1)));
+      const candidates = [];
+      for (let r = Math.max(0, centerRow - range); r <= Math.min(this.rows - 1, centerRow + range); r += 1) {
+        for (let c = Math.max(0, centerColumn - range); c <= Math.min(this.columns - 1, centerColumn + range); c += 1) {
+          const cell = this._cell(r, c);
+          if (!cell || cell.revealed || cell.marker === 'flag') continue;
+          candidates.push({
+            row: r,
+            column: c,
+            index: this._index(r, c),
+            distance: Math.abs(r - centerRow) + Math.abs(c - centerColumn),
+          });
+        }
+      }
+      return candidates;
+    }
+
+    getBestSafeCellAmong(indices, row, column) {
+      if (!this._generated || this.phase !== 'playing' || !Array.isArray(indices)) return null;
+      const centerRow = integer(row, 0);
+      const centerColumn = integer(column, 0);
+      const candidates = [];
+      for (const index of indices) {
+        if (!Number.isInteger(index) || index < 0 || index >= this.cells.length) continue;
+        const cell = this.cells[index];
+        if (cell.revealed || cell.marker === 'flag' || cell.mine) continue;
+        candidates.push({
+          row: cell.row,
+          column: cell.column,
+          index,
+          value: cell.value,
+          distance: Math.abs(cell.row - centerRow) + Math.abs(cell.column - centerColumn),
+        });
+      }
+      candidates.sort((a, b) => Number(a.value > 0) - Number(b.value > 0) || a.value - b.value || a.distance - b.distance);
+      return candidates[0] || null;
+    }
+
+    _index(row, column) {
+      return row * this.columns + column;
+    }
+
+    _cell(row, column) {
+      if (!Number.isInteger(row) || !Number.isInteger(column) || row < 0 || column < 0 || row >= this.rows || column >= this.columns) {
+        return null;
+      }
+      return this.cells[this._index(row, column)];
+    }
+
+    _neighbors(row, column) {
+      const result = [];
+      for (const [dr, dc] of DIRECTIONS) {
+        const cell = this._cell(row + dr, column + dc);
+        if (cell) result.push(cell);
+      }
+      return result;
+    }
+
+    _generate(firstRow, firstColumn) {
+      const excluded = new Set();
+      if (this.firstClickSafe) {
+        for (let row = Math.max(0, firstRow - 1); row <= Math.min(this.rows - 1, firstRow + 1); row += 1) {
+          for (let column = Math.max(0, firstColumn - 1); column <= Math.min(this.columns - 1, firstColumn + 1); column += 1) {
+            excluded.add(this._index(row, column));
+          }
+        }
+      }
+
+      const candidates = this.cells
+        .filter((cell) => !excluded.has(this._index(cell.row, cell.column)))
+        .map((cell) => {
+          const corner = (cell.row === 0 || cell.row === this.rows - 1)
+            && (cell.column === 0 || cell.column === this.columns - 1);
+          const raw = Number(this.random());
+          const sample = Number.isFinite(raw)
+            ? Math.max(Number.EPSILON, Math.min(1 - Number.EPSILON, raw))
+            : Math.random();
+          // Weighted sampling without replacement keeps corners possible, but rarer.
+          const weight = corner ? this.cornerMineWeight : 1;
+          return { cell, rank: -Math.log(sample) / weight };
+        });
+      candidates.sort((left, right) => left.rank - right.rank);
+
+      for (let index = 0; index < this.mines; index += 1) candidates[index].cell.mine = true;
+      for (const cell of this.cells) {
+        if (!cell.mine) cell.value = this._neighbors(cell.row, cell.column).filter((neighbor) => neighbor.mine).length;
+      }
+      this._generated = true;
+    }
+
+    reveal(row, column) {
+      const target = this._cell(row, column);
+      if (!target || this.phase === 'won' || this.phase === 'lost' || target.revealed || target.marker === 'flag') {
+        return { changed: false, action: 'reveal', phase: this.phase, snapshot: this.getSnapshot() };
+      }
+
+      if (!this._generated) {
+        this._generate(row, column);
+        this.phase = 'playing';
+        this.startedAt = Date.now();
+      }
+
+      this.moves += 1;
+      if (target.mine) {
+        target.exploded = true;
+        target.revealed = true;
+        this.phase = 'lost';
+        this.finishedAt = Date.now();
+        return { changed: true, action: 'reveal', outcome: 'lost', phase: this.phase, snapshot: this.getSnapshot() };
+      }
+
+      this._revealSafeArea(target);
+      const outcome = this._checkWin();
+      return { changed: true, action: 'reveal', outcome, phase: this.phase, snapshot: this.getSnapshot() };
+    }
+
+    _revealSafeArea(start) {
+      const queue = [start];
+      const queued = new Set([this._index(start.row, start.column)]);
+      for (let cursor = 0; cursor < queue.length; cursor += 1) {
+        const cell = queue[cursor];
+        if (cell.revealed || cell.marker === 'flag' || cell.mine) continue;
+        cell.revealed = true;
+        this.revealedSafe += 1;
+        if (cell.value === 0) {
+          for (const neighbor of this._neighbors(cell.row, cell.column)) {
+            const index = this._index(neighbor.row, neighbor.column);
+            if (!neighbor.revealed && neighbor.marker !== 'flag' && !queued.has(index)) {
+              queued.add(index);
+              queue.push(neighbor);
+            }
+          }
+        }
+      }
+    }
+
+    mark(row, column) {
+      const cell = this._cell(row, column);
+      if (!cell || this.phase === 'won' || this.phase === 'lost' || cell.revealed) {
+        return { changed: false, action: 'mark', phase: this.phase, snapshot: this.getSnapshot() };
+      }
+      if (this.phase === 'ready') {
+        this.phase = 'playing';
+        this.startedAt = Date.now();
+      }
+      const previous = cell.marker;
+      cell.marker = previous === '' ? 'flag' : previous === 'flag' ? 'question' : '';
+      if (previous !== 'flag' && cell.marker === 'flag') this.flags += 1;
+      if (previous === 'flag' && cell.marker !== 'flag') this.flags -= 1;
+      this.moves += 1;
+      return { changed: true, action: 'mark', phase: this.phase, snapshot: this.getSnapshot() };
+    }
+
+    chord(row, column) {
+      const target = this._cell(row, column);
+      if (!target || this.phase !== 'playing' || !target.revealed || target.value === 0) {
+        return { changed: false, action: 'chord', phase: this.phase, snapshot: this.getSnapshot() };
+      }
+      const neighbors = this._neighbors(row, column);
+      if (neighbors.filter((cell) => cell.marker === 'flag').length !== target.value) {
+        return { changed: false, action: 'chord', phase: this.phase, snapshot: this.getSnapshot() };
+      }
+      const hidden = neighbors.filter((cell) => !cell.revealed && cell.marker !== 'flag');
+      if (hidden.length === 0) return { changed: false, action: 'chord', phase: this.phase, snapshot: this.getSnapshot() };
+
+      this.moves += 1;
+      const mine = hidden.find((cell) => cell.mine);
+      if (mine) {
+        mine.exploded = true;
+        mine.revealed = true;
+        this.phase = 'lost';
+        this.finishedAt = Date.now();
+        return { changed: true, action: 'chord', outcome: 'lost', phase: this.phase, snapshot: this.getSnapshot() };
+      }
+      for (const cell of hidden) this._revealSafeArea(cell);
+      const outcome = this._checkWin();
+      return { changed: true, action: 'chord', outcome, phase: this.phase, snapshot: this.getSnapshot() };
+    }
+
+    _checkWin() {
+      if (this.revealedSafe === this.cells.length - this.mines) {
+        this.phase = 'won';
+        this.finishedAt = Date.now();
+        return 'won';
+      }
+      return undefined;
+    }
+
+    getSnapshot() {
+      const revealMines = this.phase === 'won' || this.phase === 'lost';
+      return {
+        rows: this.rows,
+        columns: this.columns,
+        mines: this.mines,
+        flags: this.flags,
+        remaining: this.remaining,
+        revealedSafe: this.revealedSafe,
+        moves: this.moves,
+        phase: this.phase,
+        cells: this.cells.map((cell) => ({
+          row: cell.row,
+          column: cell.column,
+          revealed: cell.revealed,
+          marker: cell.marker,
+          value: cell.revealed && !cell.mine ? cell.value : 0,
+          mine: revealMines && cell.mine,
+          exploded: cell.exploded,
+          wrongFlag: revealMines && cell.marker === 'flag' && !cell.mine,
+        })),
+      };
+    }
+  }
+
+  root.StarCompanionMinesweeper = root.StarCompanionMinesweeper || {};
+  root.StarCompanionMinesweeper.Engine = MinesweeperEngine;
+})(globalThis);
+
+</script>
+  <script>
+/* Star Companion Minesweeper web component. Load minesweeper-engine.js first. */
+(function () {
+  'use strict';
+
+  if (!globalThis.StarCompanionMinesweeper?.Engine) {
+    throw new Error('Load minesweeper-engine.js before minesweeper-element.js.');
+  }
+  if (customElements.get('star-minesweeper')) return;
+
+  const PRESETS = {
+    beginner: { rows: 9, columns: 9, mines: 10, label: '初级' },
+    intermediate: { rows: 16, columns: 16, mines: 40, label: '中级' },
+    expert: { rows: 16, columns: 30, mines: 99, label: '高级' },
+  };
+  const TASK_REWARDS = { beginner: 1, intermediate: 2, expert: 4 };
+  const TASK_WEIGHTS = { beginner: 6, intermediate: 3, expert: 1 };
+  const NUMBER_NAMES = ['', '一', '二', '三', '四', '五', '六', '七', '八'];
+
+  class StarMinesweeper extends HTMLElement {
+    static get observedAttributes() { return ['difficulty', 'rows', 'columns', 'mines']; }
+
+    constructor() {
+      super();
+      this.attachShadow({ mode: 'open' });
+      this._savedSettings = this._readSavedSettings();
+      const preferredDifficulty = this._savedSettings.difficulty || this.getAttribute('difficulty') || 'beginner';
+      this._difficulty = PRESETS[preferredDifficulty] ? preferredDifficulty : 'beginner';
+      this._currentConfig = this._initialConfig();
+      this._cheatPoints = Math.max(0, Math.floor(Number(this._savedSettings.cheatPoints) || 0)) + (this._savedSettings.pendingCheat ? 1 : 0);
+      this._cheatTask = this._readCheatTask(this._savedSettings.cheatTask);
+      this._taskRunCheated = Boolean(this._savedSettings.taskRunCheated);
+      this._taskAttemptStarted = Boolean(this._savedSettings.taskAttemptStarted);
+      this._timer = 0;
+      this._timerHandle = null;
+      this._hintAnimationTimer = null;
+      this._suppressClick = false;
+      this._longPressHandle = null;
+      this._cheatArmed = false;
+      this._hintTargetIndex = null;
+      this._lastHintHoverIndex = null;
+      this._hoverRegionIndices = new Set();
+      this._cheatHoverCell = null;
+      this._audioContext = null;
+      this._soundEnabled = false;
+      this._activeMode = 'reveal';
+      this._engine = new globalThis.StarCompanionMinesweeper.Engine(this._currentConfig);
+      this._renderShell();
+      this._bindEvents();
+      this._renderBoard();
+      this._updatePointsUI();
+      this._updateCheatButton();
+      if (this._savedSettings.pendingCheat) this._persistSettings();
+    }
+
+    connectedCallback() {
+      this._syncTimer();
+      this._resizeHandler = () => this._fitBoard();
+      window.addEventListener('resize', this._resizeHandler);
+      requestAnimationFrame(() => this._fitBoard());
+    }
+    disconnectedCallback() { window.removeEventListener("resize", this._resizeHandler); this._stopTimer(); this._clearLongPress(); clearTimeout(this._hintAnimationTimer); }
+
+    attributeChangedCallback(name, oldValue, newValue) {
+      if (oldValue === newValue || !this._engine) return;
+      if (name === 'difficulty') this._difficulty = newValue || 'beginner';
+      this.newGame(this._configFromAttributes());
+    }
+
+    newGame(config) {
+      const next = config || this._currentConfig || this._configFromAttributes();
+      const oldBoard = this._captureBoardForTransition();
+      clearTimeout(this._hintAnimationTimer);
+      this._hintAnimationTimer = null;
+      this._board?.classList.remove('hint-ceremony');
+      if (this._cheatArmed) this._cheatPoints += 1;
+      this._difficulty = next.difficulty || this._difficulty || 'beginner';
+      const state = this._engine.reset(next);
+      this._currentConfig = {
+        difficulty: this._difficulty,
+        rows: state.rows,
+        columns: state.columns,
+        mines: state.mines,
+        firstClickSafe: true,
+      };
+      if (this._difficultySelect && PRESETS[this._difficulty]) this._difficultySelect.value = this._difficulty;
+      this._timer = 0;
+      this._stopTimer();
+      this._activeMode = 'reveal';
+      this._cheatArmed = false;
+      this._hintTargetIndex = null;
+      this._taskRunCheated = false;
+      this._lastHintHoverIndex = null;
+      this._hoverRegionIndices.clear();
+      this._cheatHoverCell = null;
+      this._updateModeButton();
+      this._updateCheatButton();
+      this._updatePointsUI();
+      this._persistSettings();
+      this._boardWaveIn = Boolean(oldBoard);
+      this._renderBoard();
+      this._boardWaveIn = false;
+      this._playBoardTransition(oldBoard);
+      this._announce('新一局开始。点选方格开始。');
+      this._emit('newgame', this._engine.getSnapshot());
+      return this.getState();
+    }
+
+    setDifficulty(name) {
+      if (!PRESETS[name]) throw new RangeError(`Unknown difficulty: ${name}`);
+      this._difficulty = name;
+      return this.newGame({ ...PRESETS[name], difficulty: name });
+    }
+
+    getState() { return this._engine.getSnapshot(); }
+
+    _readSavedSettings() {
+      const key = this.getAttribute('storage-key') || 'star-minesweeper-settings';
+      try {
+        const parsed = JSON.parse(localStorage.getItem(key) || '{}');
+        return parsed && typeof parsed === 'object' ? parsed : {};
+      } catch { return {}; }
+    }
+
+    _initialConfig() {
+      const preset = PRESETS[this._difficulty] || PRESETS.beginner;
+      return {
+        difficulty: this._difficulty,
+        rows: Number(this.getAttribute('rows')) || Number(this._savedSettings.rows) || preset.rows,
+        columns: Number(this.getAttribute('columns')) || Number(this._savedSettings.columns) || preset.columns,
+        mines: Number(this.getAttribute('mines')) || Number(this._savedSettings.mines) || preset.mines,
+        firstClickSafe: true,
+      };
+    }
+
+    _readCheatTask(savedTask) {
+      if (!savedTask || !PRESETS[savedTask.difficulty]) return null;
+      if (!['active', 'complete'].includes(savedTask.status)) return null;
+      return {
+        difficulty: savedTask.difficulty,
+        reward: TASK_REWARDS[savedTask.difficulty],
+        status: savedTask.status,
+      };
+    }
+
+    _persistSettings() {
+      if (!this._currentConfig) return;
+      const key = this.getAttribute('storage-key') || 'star-minesweeper-settings';
+      try {
+        localStorage.setItem(key, JSON.stringify({
+          ...this._currentConfig,
+          sound: this._soundEnabled,
+          cheatPoints: this._cheatPoints,
+          pendingCheat: this._cheatArmed,
+          cheatTask: this._cheatTask,
+          taskRunCheated: this._taskRunCheated,
+          taskAttemptStarted: this._taskAttemptStarted,
+        }));
+      } catch {}
+    }
+
+    _configFromAttributes() {
+      const difficulty = this.getAttribute('difficulty') || this._difficulty || 'beginner';
+      const preset = PRESETS[difficulty] || PRESETS.beginner;
+      const current = this._currentConfig?.difficulty === difficulty ? this._currentConfig : preset;
+      return {
+        difficulty,
+        rows: Number(this.getAttribute('rows')) || current.rows,
+        columns: Number(this.getAttribute('columns')) || current.columns,
+        mines: Number(this.getAttribute('mines')) || current.mines,
+        firstClickSafe: true,
+      };
+    }
+
+    _renderShell() {
+      this.shadowRoot.innerHTML = `
+        <style>
+          :host {
+            --smw-bg: #f5f7f4;
+            --smw-panel: #e6eeeb;
+            --smw-tile: #cedbd9;
+            --smw-tile-hover: #b4cbc6;
+            --smw-open: #e6eeeb;
+            --smw-ink: #18343a;
+            --smw-muted: #45636a;
+            --smw-accent: #176e62;
+            --smw-warning: #bb6b2e;
+            --smw-danger: #c9554b;
+            display: block;
+            color: var(--smw-ink);
+            font: 500 14px/1.4 "Segoe UI", "Microsoft YaHei", sans-serif;
+          }
+          * { box-sizing: border-box; }
+          .shell { background: var(--smw-bg); border-radius: 5px; padding: clamp(14px, 2.2vw, 24px); }
+          .topline, .readout, .toolbar, .statusline { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+          .title { margin: 0; font-size: clamp(19px, 2.7vw, 27px); letter-spacing: -.025em; font-weight: 650; }
+          .subtitle { color: var(--smw-muted); margin-top: 4px; font-size: 13px; }
+          .readout { justify-content: flex-end; gap: 10px; }
+          .counter { min-width: 78px; padding: 8px 10px; background: #fff; border-radius: 4px; text-align: center; }
+          .counter strong { display: block; color: var(--smw-accent); font-variant-numeric: tabular-nums; font-size: 20px; line-height: 1.05; }
+          .counter span { display: block; color: var(--smw-muted); font-size: 11px; margin-top: 4px; }
+          .toolbar { justify-content: flex-start; flex-wrap: wrap; margin: 18px 0 12px; }
+          button, select { font: inherit; }
+          .control { border: 0; border-radius: 4px; color: var(--smw-ink); background: var(--smw-panel); padding: 9px 12px; min-height: 38px; cursor: pointer; }
+          .control { transition: background-color 150ms ease, color 150ms ease, transform 150ms ease; }
+          .control:hover { background: var(--smw-tile-hover); transform: translateY(-2px); }
+          .control:focus-visible, .cell:focus-visible { outline: 3px solid var(--smw-warning); outline-offset: 2px; }
+          .control.primary { background: var(--smw-accent); color: #fff; font-weight: 700; }
+          .control.primary:hover { filter: brightness(1.08); }
+          .control[aria-pressed="true"] { background: var(--smw-accent); color: #fff; }
+          .control.cheat { background: #d5e8dd; color: #174d42; font-weight: 700; }
+          .control.cheat[aria-pressed="true"] { background: #176e62; color: #fff; }
+          .control.cheat-cancel { background: #f2d7d1; color: #8b352e; }
+          .points-display { min-height: 38px; display: inline-flex; align-items: center; gap: 9px; padding: 0 12px; background: #fff; color: var(--smw-ink); border-radius: 4px; }
+          .points-display strong { color: var(--smw-accent); font-size: 18px; font-variant-numeric: tabular-nums; }
+          .mission-backdrop[hidden] { display: none !important; }
+          .mission-backdrop { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 18px; background: rgba(24,52,58,.48); }
+          .mission-card { position: relative; width: min(100%, 430px); padding: 28px; background: #f5f7f4; color: #18343a; border-radius: 7px; }
+          .mission-card h3 { margin: 0 36px 14px 0; font-size: 24px; }
+          .mission-card p { margin: 8px 0; font-size: 15px; line-height: 1.6; }
+          .mission-card .mission-secondary { color: #45636a; font-size: 13px; }
+          .mission-close { position: absolute; top: 12px; right: 12px; border: 0; background: transparent; color: #18343a; font: inherit; font-size: 24px; cursor: pointer; }
+          .mission-action { margin-top: 16px; }
+          [hidden] { display: none !important; }
+          .board-scroll { max-width: 100%; overflow: hidden; padding: 0; }
+          .board-scroll { position: relative; }
+          .board { display: grid; width: max-content; gap: 3px; margin: auto; touch-action: manipulation; }
+          .board-ghost { position: absolute; left: 50%; top: 50%; z-index: 4; pointer-events: none; transform: translate(-50%, -50%); }
+          .board-ghost.board-dissolving { animation: board-dissolve 360ms cubic-bezier(.25,.7,.2,1) forwards; }
+          .cell {
+            width: var(--cell-size, 39px); height: var(--cell-size, 39px);
+            border: 0; border-radius: 3px; padding: 0; cursor: pointer;
+            color: var(--smw-ink); background: var(--smw-tile); font-size: 16px;
+            font-weight: 750; display: grid; place-items: center; user-select: none;
+            position: relative; transition: background-color 130ms ease, color 130ms ease, transform 130ms ease;
+          }
+          .cell:not(.revealed):hover { background: #b6c9c1; }
+          .cell.revealed { background: #edf1ed; }
+          .cell.mine { background: #c9554b; color: #fff; }
+          .cell.exploded { background: var(--smw-danger); color: #fff; }
+          .cell.wrong-flag { color: var(--smw-danger); }
+          .cell.flagged { color: var(--smw-warning); }
+          .cell.question { color: #b9a9ff; }
+          .cell.n1 { color: #285fa8; } .cell.n2 { color: #187448; }
+          .cell.n3 { color: #b23f37; } .cell.n4 { color: #56519b; }
+          .cell.n5 { color: #915319; } .cell.n6 { color: #167a79; }
+          .cell.n7 { color: #27363b; } .cell.n8 { color: #586c72; }
+          .statusline { min-height: 22px; margin-top: 8px; color: var(--smw-muted); font-size: 12px; }
+          .statusline .message { color: var(--smw-ink); }
+          .help { margin: 12px 0 0; color: var(--smw-muted); font-size: 12px; }
+          .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+          @media (max-width: 520px) {
+            .topline { align-items: flex-start; flex-direction: column; }
+            .readout { justify-content: flex-start; }
+            .cell { width: var(--cell-size, 34px); height: var(--cell-size, 34px); border-radius: 3px; }
+            .toolbar { margin-top: 14px; }
+          }
+          .cell:not(.revealed):active { transform: scale(.94); }
+          .cell.reveal-enter { animation: cell-open 210ms cubic-bezier(.2,.8,.25,1) both; animation-delay: var(--arrival-delay, 0ms); }
+          .cell.mark-enter { animation: flag-drop 240ms cubic-bezier(.18,.85,.25,1.25) both; }
+          .cell.exploded { animation: mine-impact 360ms ease-out both; }
+          .cell.hint-target { z-index: 2; outline: 3px solid #176e62; outline-offset: 2px; background: #b9e1d2; color: #123f38; animation: hint-pulse 850ms ease-in-out 3; }
+          .cell.cheat-range { z-index: 1; outline: 2px solid #6d99ad; outline-offset: -2px; background: #d8e9ef; color: #244d5e; }
+          .board.hint-ceremony { pointer-events: none; }
+          .cell.wave-arrive { opacity: 0; animation: cell-wave-arrive 420ms cubic-bezier(.16,.8,.22,1) both; animation-delay: var(--wave-delay, 0ms); }
+          .cell.hint-ritual { z-index: 6; outline: 2px solid #8ee7d0; outline-offset: 2px; background: #244b49; color: #d7fff5; animation: hint-lock 620ms cubic-bezier(.18,.75,.2,1) both; }
+          .cell.hint-ritual::after { content: ""; position: absolute; inset: -5px; border: 2px solid #a8ffe9; border-radius: 5px; pointer-events: none; animation: hint-ring 620ms ease-out both; }
+          .loss-overlay[hidden] { display: none !important; }
+          .loss-overlay { position: absolute; inset: 0; z-index: 8; display: grid; place-items: center; background: rgba(3, 8, 12, .86); animation: loss-curtain 360ms ease-out both; }
+          .loss-card { display: grid; justify-items: center; gap: 12px; padding: 22px 28px; color: #f4f8f6; text-align: center; animation: loss-arrive 420ms cubic-bezier(.16,.8,.22,1) both; }
+          .loss-card strong { font-size: clamp(19px, 3vw, 28px); letter-spacing: .04em; }
+          .loss-card span { color: #b6c5c4; font-size: 13px; }
+          .loss-restart { min-height: 44px; padding: 10px 22px; border: 1px solid rgba(255,255,255,.2); border-radius: 5px; background: #176e62; color: #fff; font: inherit; font-weight: 700; cursor: pointer; transition: transform 150ms ease, background 150ms ease; }
+          .loss-restart:hover { background: #238777; transform: translateY(-2px); }
+          .loss-restart:focus-visible { outline: 3px solid #a8ffe9; outline-offset: 3px; }
+          .message.success, .message.failure { animation: status-arrive 340ms cubic-bezier(.2,.8,.25,1) both; }
+          @keyframes cell-open { from { opacity: .55; transform: scale(.78); } to { opacity: 1; transform: scale(1); } }
+          @keyframes flag-drop { 0% { transform: translateY(-6px) scale(.5); } 70% { transform: translateY(1px) scale(1.14); } 100% { transform: translateY(0) scale(1); } }
+          @keyframes mine-impact { 0% { transform: scale(.65) rotate(-8deg); } 45% { transform: scale(1.22) rotate(6deg); } 100% { transform: scale(1) rotate(0); } }
+          @keyframes hint-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+          @keyframes cell-wave-arrive { 0% { opacity: 0; transform: translateY(10px) scale(.72); filter: blur(3px); } 75% { opacity: 1; transform: translateY(-1px) scale(1.04); filter: blur(0); } 100% { opacity: 1; transform: translateY(0) scale(1); filter: none; } }
+          @keyframes board-dissolve { 0% { opacity: 1; filter: blur(0); clip-path: inset(0 0 0 0); } 100% { opacity: 0; filter: blur(7px); clip-path: inset(0 0 100% 0); } }
+          @keyframes hint-lock { 0% { transform: scale(.78); filter: brightness(.7); } 35% { transform: scale(1.18); filter: brightness(1.55); } 70% { transform: scale(.96); filter: brightness(1.25); } 100% { transform: scale(1); filter: brightness(1.1); } }
+          @keyframes hint-ring { 0% { opacity: 0; transform: scale(.55); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.55); } }
+          @keyframes loss-curtain { from { opacity: 0; } to { opacity: 1; } }
+          @keyframes loss-arrive { from { opacity: 0; transform: translateY(8px) scale(.94); } to { opacity: 1; transform: translateY(0) scale(1); } }
+          @keyframes status-arrive { from { opacity: .45; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+          @media (prefers-reduced-motion: reduce) {
+            .cell.reveal-enter, .cell.mark-enter, .cell.exploded, .message.success, .message.failure { animation-duration: 130ms; animation-delay: 0ms; }
+            .cell.reveal-enter { animation-name: reduced-arrive; }
+            .cell.mark-enter { animation-name: reduced-arrive; }
+            .cell.exploded { animation-name: reduced-arrive; }
+            .cell.hint-target { animation: none; }
+            .cell.wave-arrive, .cell.hint-ritual, .board-ghost.board-dissolving, .loss-overlay, .loss-card { animation-duration: 120ms; animation-delay: 0ms; }
+            .message.success, .message.failure { animation-name: reduced-arrive; }
+            .control, .cell { transition-duration: 120ms; }
+          }
+          @keyframes reduced-arrive { from { opacity: .45; } to { opacity: 1; } }
+          :host { height: 100%; }
+          .shell { height: 100%; min-height: 0; display: flex; flex-direction: column; padding: 10px clamp(12px, 2vw, 24px); border-radius: 0; }
+          .topline { flex: 0 0 auto; min-height: 34px; gap: 10px; }
+          .title { font-size: 22px; }
+          .subtitle { display: none; }
+          .readout { gap: 8px; }
+          .counter { min-width: 70px; padding: 4px 8px; border-radius: 3px; }
+          .counter strong { font-size: 18px; }
+          .counter span { font-size: 10px; margin-top: 2px; }
+          .toolbar { flex: 0 0 auto; flex-wrap: wrap; gap: 7px; margin: 8px 0; }
+          .control { min-height: 34px; padding: 6px 10px; border-radius: 3px; }
+          .board-scroll { flex: 1 1 auto; min-height: 0; width: 100%; max-width: 100%; overflow: hidden; display: grid; place-items: center; padding: 0; }
+          .board { width: max-content; max-width: 100%; gap: 2px; margin: auto; place-content: center; }
+          .cell { border-radius: 2px; font-size: clamp(10px, calc(var(--cell-size) * .48), 17px); }
+          .statusline { flex: 0 0 auto; min-height: 20px; margin-top: 6px; gap: 10px; font-size: 11px; }
+          .help { flex: 0 0 auto; margin: 3px 0 0; font-size: 11px; text-align: center; }
+          :host { --smw-bg: #f5f7f4; --smw-panel: #e6eeeb; --smw-tile: #cedbd9; --smw-tile-hover: #b4cbc6; --smw-open: #e6eeeb; --smw-accent: #176e62; --smw-warning: #bb6b2e; }          .shell { background: var(--smw-bg); }
+          .counter { background: #fff; }
+          .counter strong { color: var(--smw-accent); }
+          .control { background: var(--smw-panel); }
+          .control:hover { background: var(--smw-tile-hover); }
+          .control.primary { background: var(--smw-accent); }
+          .control.primary:hover { filter: brightness(1.07); }
+          .cell { border: 0; }
+          .cell:not(.revealed) { background: #cbd8d2; color: #18343a; }
+          .cell:not(.revealed):hover { background: #b6c9c1; }
+          .cell.revealed { background: #edf1ed; }
+          .cell.revealed.n1 { color: #174f9b; } .cell.revealed.n2 { color: #17613e; }
+          .cell.revealed.n3 { color: #a5382e; } .cell.revealed.n4 { color: #514487; }
+          .cell.flagged { color: var(--smw-warning); }
+          .cell.mine { background: #c9554b; color: #fff; }
+          .cell.exploded { background: #a73831; color: #fff; }
+          .version-tag { display: inline-block; margin-left: 8px; padding: 2px 6px; border-radius: 3px; background: #e6eeeb; color: #45636a; font-size: 11px; font-weight: 650; vertical-align: 3px; letter-spacing: .02em; }
+          @media (max-height: 760px) {
+            .shell { padding-top: 6px; padding-bottom: 6px; }
+            .toolbar { margin: 5px 0; }
+            .help { margin-top: 1px; }
+          }
+        </style>
+        <section class="shell" part="shell" aria-label="扫雷游戏">
+          <div class="topline">
+            <div><h2 class="title">深空排雷<span class="version-tag">V0.2</span></h2><div class="subtitle">扫描安全区，避开隐藏雷体。</div></div>
+            <div class="readout" aria-label="游戏状态">
+              <div class="counter"><strong data-mines>010</strong><span>剩余雷体</span></div>
+              <div class="counter"><strong data-time>000</strong><span>用时</span></div>
+            </div>
+          </div>
+          <div class="toolbar">
+            <label class="sr-only" for="difficulty">难度</label>
+            <select class="control" id="difficulty" data-difficulty aria-label="选择难度">
+              <option value="beginner">初级 · 9 × 9</option>
+              <option value="intermediate">中级 · 16 × 16</option>
+              <option value="expert">高级 · 30 × 16</option>
+            </select>
+            <button class="control primary" type="button" data-restart>新一局</button>
+            <button class="control" type="button" data-mode aria-pressed="false">当前：揭开</button>
+            <button class="control" type="button" data-sound aria-pressed="true">音效：开</button>
+            <button class="control" type="button" data-sound-test aria-label="试听一个短音效">试听</button>
+            <span class="points-display" aria-label="外挂点数"><span>外挂点数</span><strong data-points>0</strong></span>
+            <button class="control" type="button" data-task-open>获取点数</button>
+            <button class="control cheat" type="button" data-cheat aria-pressed="false">外挂：启用（1点）</button>
+            <button class="control cheat-cancel" type="button" data-cheat-cancel hidden>取消外挂并退还</button>
+          </div>
+          <div class="board-scroll">
+            <div class="board" role="grid" aria-label="雷区"></div>
+            <div class="loss-overlay" data-loss-overlay hidden>
+              <div class="loss-card">
+                <strong>本局结束</strong>
+                <span>雷区扫描中止，准备再次出发。</span>
+                <button class="loss-restart" type="button" data-loss-restart>开启新的一局</button>
+              </div>
+            </div>
+          </div>
+          <div class="statusline"><span class="message" data-message aria-live="polite">点选任意方格开始。首次点选周围安全。</span><span data-moves>步数 0</span></div>
+          <p class="help">左键揭开 · 右键插旗 · 双击数字快速展开</p>
+          <div class="mission-backdrop" data-mission-overlay hidden>
+            <section class="mission-card" role="dialog" aria-modal="true" aria-labelledby="mission-title" tabindex="-1">
+              <button class="mission-close" type="button" data-mission-close aria-label="关闭任务">×</button>
+              <h3 id="mission-title" data-mission-title>外挂点数任务</h3>
+              <p data-mission-copy></p>
+              <p class="mission-secondary" data-mission-detail></p>
+              <button class="control primary mission-action" type="button" data-mission-action></button>
+            </section>
+          </div>
+          <span class="sr-only" data-announcer aria-live="assertive"></span>
+        </section>`;
+
+      this._board = this.shadowRoot.querySelector('.board');
+      this._lossOverlay = this.shadowRoot.querySelector('[data-loss-overlay]');
+      this._minesOutput = this.shadowRoot.querySelector('[data-mines]');
+      this._timeOutput = this.shadowRoot.querySelector('[data-time]');
+      this._messageOutput = this.shadowRoot.querySelector('[data-message]');
+      this._movesOutput = this.shadowRoot.querySelector('[data-moves]');
+      this._announcer = this.shadowRoot.querySelector('[data-announcer]');
+      this._difficultySelect = this.shadowRoot.querySelector('[data-difficulty]');
+      this._modeButton = this.shadowRoot.querySelector('[data-mode]');
+      this._soundButton = this.shadowRoot.querySelector('[data-sound]');
+      this._soundTestButton = this.shadowRoot.querySelector('[data-sound-test]');
+      this._cheatButton = this.shadowRoot.querySelector('[data-cheat]');
+      this._cheatCancelButton = this.shadowRoot.querySelector('[data-cheat-cancel]');
+      this._pointsOutput = this.shadowRoot.querySelector('[data-points]');
+      this._taskOpenButton = this.shadowRoot.querySelector('[data-task-open]');
+      this._missionOverlay = this.shadowRoot.querySelector('[data-mission-overlay]');
+      this._missionCard = this.shadowRoot.querySelector('.mission-card');
+      this._missionTitle = this.shadowRoot.querySelector('[data-mission-title]');
+      this._missionCopy = this.shadowRoot.querySelector('[data-mission-copy]');
+      this._missionDetail = this.shadowRoot.querySelector('[data-mission-detail]');
+      this._missionAction = this.shadowRoot.querySelector('[data-mission-action]');
+      this._difficultySelect.value = PRESETS[this._difficulty] ? this._difficulty : 'beginner';
+    }
+
+    _bindEvents() {
+      this.shadowRoot.querySelector('[data-restart]').addEventListener('click', () => { this.newGame(); this._playSound('restart'); });
+      this.shadowRoot.querySelector('[data-loss-restart]').addEventListener('click', () => { this.newGame(); this._playSound('restart'); });
+      this._difficultySelect.addEventListener('change', () => this.setDifficulty(this._difficultySelect.value));
+      this._modeButton.addEventListener('click', () => {
+        this._activeMode = this._activeMode === 'reveal' ? 'mark' : 'reveal';
+        this._updateModeButton();
+      });
+      this._soundButton.addEventListener('click', () => {
+        this._soundEnabled = !this._soundEnabled;
+        try { localStorage.setItem('star-minesweeper-sound', this._soundEnabled ? 'on' : 'off'); } catch {}
+        this._persistSettings();
+        this._updateSoundButton();
+        if (this._soundEnabled) this._playSound('toggle');
+      });
+      this._soundTestButton.addEventListener('click', () => this._playSound('toggle', true));
+      this._cheatButton.addEventListener('click', () => {
+        if (this._cheatArmed) return;
+        if (this._engine.phase !== 'playing' || !this._engine.generated) {
+          this._setMessage(this._engine.phase === 'won' || this._engine.phase === 'lost'
+            ? '本局已结束，请先开新一局。'
+            : '先揭开一格，再使用这次外挂。');
+          return;
+        }
+        if (this._cheatPoints < 1) {
+          this._setMessage('外挂点数不足，先完成点数任务。');
+          return;
+        }
+        this._cheatPoints -= 1;
+        this._cheatArmed = true;
+        this._hintTargetIndex = null;
+        this._lastHintHoverIndex = null;
+        this._hoverRegionIndices.clear();
+        this._cheatHoverCell = null;
+        this._board.querySelectorAll('.hint-target, .cheat-range').forEach((cell) => cell.classList.remove('hint-target', 'cheat-range'));
+        this._updateCheatButton();
+        this._updatePointsUI();
+        this._persistSettings();
+        this._setMessage('外挂已启用：移动鼠标高亮附近可点格，再按中键标出最优解。');
+      });
+      this._cheatCancelButton.addEventListener('click', () => this._cancelCheat(true));
+      this._taskOpenButton.addEventListener('click', () => this._openTaskDialog());
+      this.shadowRoot.querySelector('[data-mission-close]').addEventListener('click', () => this._closeTaskDialog());
+      this._missionOverlay.addEventListener('click', (event) => {
+        if (event.target === this._missionOverlay) this._closeTaskDialog();
+      });
+      this._missionCard.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') this._closeTaskDialog();
+      });
+      this._missionAction.addEventListener('click', () => {
+        if (this._cheatTask?.status === 'complete') this._assignTask();
+        else this._startTaskChallenge();
+      });
+      this._board.addEventListener('click', (event) => {
+        const button = event.target.closest('[data-cell]');
+        if (!button) return;
+        if (this._suppressClick) { this._suppressClick = false; return; }
+        const { row, column } = button.dataset;
+        if (this._activeMode === 'mark') this._act(this._engine.mark(Number(row), Number(column)));
+        else this._act(this._engine.reveal(Number(row), Number(column)));
+      });
+      this._board.addEventListener('pointermove', (event) => {
+        if (!this._cheatArmed || event.pointerType === 'touch') return;
+        const button = event.target.closest('[data-cell]');
+        if (!button) return;
+        const row = Number(button.dataset.row);
+        const column = Number(button.dataset.column);
+        const hoverIndex = Number(button.dataset.cell);
+        if (hoverIndex === this._lastHintHoverIndex) return;
+        this._lastHintHoverIndex = hoverIndex;
+        this._cheatHoverCell = { row, column };
+        this._updateCheatRegion(row, column);
+      });
+      this._board.addEventListener('contextmenu', (event) => {
+        const button = event.target.closest('[data-cell]');
+        if (!button) return;
+        event.preventDefault();
+        this._act(this._engine.mark(Number(button.dataset.row), Number(button.dataset.column)));
+      });
+      this._board.addEventListener('dblclick', (event) => {
+        const button = event.target.closest('[data-cell]');
+        if (!button) return;
+        this._act(this._engine.chord(Number(button.dataset.row), Number(button.dataset.column)));
+      });
+      this._board.addEventListener('pointerdown', (event) => {
+        if (event.button === 1 && this._cheatArmed) {
+          event.preventDefault();
+          this._chooseCheatMove();
+          return;
+        }
+        const button = event.target.closest('[data-cell]');
+        if (!button || event.pointerType !== 'touch') return;
+        this._clearLongPress();
+        this._longPressHandle = setTimeout(() => {
+          this._suppressClick = true;
+          setTimeout(() => { this._suppressClick = false; }, 700);
+          this._act(this._engine.mark(Number(button.dataset.row), Number(button.dataset.column)));
+        }, 480);
+      });
+      for (const type of ['pointerup', 'pointercancel']) {
+        this._board.addEventListener(type, () => this._clearLongPress());
+      }
+      this._board.addEventListener('pointerleave', () => {
+        this._clearLongPress();
+        if (this._cheatArmed) this._clearCheatRegion();
+      });
+      this._board.addEventListener('keydown', (event) => this._onGridKeyDown(event));
+    }
+
+    _onGridKeyDown(event) {
+      const button = event.target.closest('[data-cell]');
+      if (!button) return;
+      const row = Number(button.dataset.row);
+      const column = Number(button.dataset.column);
+      const moves = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] };
+      if (moves[event.key]) {
+        event.preventDefault();
+        const [dr, dc] = moves[event.key];
+        const nextRow = Math.max(0, Math.min(this._engine.rows - 1, row + dr));
+        const nextColumn = Math.max(0, Math.min(this._engine.columns - 1, column + dc));
+        this._board.querySelector(`[data-row="${nextRow}"][data-column="${nextColumn}"]`)?.focus();
+      } else if (event.key.toLowerCase() === 'f') {
+        event.preventDefault();
+        this._act(this._engine.mark(row, column));
+      } else if (event.key === 'Enter' && event.shiftKey) {
+        event.preventDefault();
+        this._act(this._engine.chord(row, column));
+      } else if (event.key === ' ' || event.key === 'Enter') {
+        event.preventDefault();
+        this._act(this._engine.reveal(row, column));
+      }
+    }
+
+    _updateCheatRegion(row, column) {
+      this._board.querySelectorAll('.cheat-range').forEach((cell) => cell.classList.remove('cheat-range'));
+      const clickable = this._engine.getClickableCellsNear(row, column, 1) || [];
+      this._hoverRegionIndices = new Set(clickable.map((cell) => cell.index));
+      for (const cell of clickable) this._board.querySelector(`[data-cell="${cell.index}"]`)?.classList.add('cheat-range');
+    }
+
+    _clearCheatRegion() {
+      this._board.querySelectorAll('.cheat-range').forEach((cell) => cell.classList.remove('cheat-range'));
+      this._hoverRegionIndices.clear();
+      this._cheatHoverCell = null;
+      this._lastHintHoverIndex = null;
+    }
+
+    _chooseCheatMove() {
+      if (!this._cheatArmed || !this._cheatHoverCell || this._hoverRegionIndices.size === 0) {
+        this._setMessage('先把鼠标移到棋盘上，预览附近可点格。');
+        return;
+      }
+      const best = this._engine.getBestSafeCellAmong(
+        [...this._hoverRegionIndices],
+        this._cheatHoverCell.row,
+        this._cheatHoverCell.column,
+      );
+      if (!best) {
+        this._setMessage('当前高亮范围没有确定安全格，移动鼠标后再试。');
+        return;
+      }
+      this._cheatArmed = false;
+      this._hintTargetIndex = best.index;
+      this._taskRunCheated = true;
+      this._clearCheatRegion();
+      this._updateCheatButton();
+      this._updatePointsUI();
+      this._persistSettings();
+      const targetCell = this._board.querySelector(`[data-cell="${best.index}"]`);
+      this._board.classList.add('hint-ceremony');
+      targetCell?.classList.remove('hint-target');
+      targetCell?.classList.add('hint-ritual');
+      this._setMessage('外挂正在扫描并锁定最优安全格…');
+      this._hintAnimationTimer = setTimeout(() => {
+        this._board.classList.remove('hint-ceremony');
+        const lockedCell = this._board.querySelector(`[data-cell="${best.index}"]`);
+        lockedCell?.classList.remove('hint-ritual');
+        lockedCell?.classList.add('hint-target');
+        this._setMessage(best.value === 0 ? '最优解已锁定：安全空格，揭开后会继续扩散。' : `最优解已锁定：安全格，周围有 ${best.value} 个雷。`);
+        this._playSound('hint');
+        this._emit('hint', { row: best.row, column: best.column, adjacentMines: best.value });
+        this._hintAnimationTimer = null;
+      }, 620);
+    }
+
+    _act(result) {
+      if (!result.changed) return;
+      const previousHover = this._cheatHoverCell;
+      this._hintTargetIndex = null;
+      this._clearCheatRegion();
+      if ((result.outcome === 'won' || result.outcome === 'lost') && this._cheatArmed) {
+        this._cheatPoints += 1;
+        this._cheatArmed = false;
+        this._persistSettings();
+      }
+      this._updateCheatButton();
+      this._updatePointsUI();
+      const before = this._previousState || null;
+      const after = result.snapshot;
+      const changedCells = new Map();
+      if (before) {
+        after.cells.forEach((cell, index) => {
+          const old = before.cells[index];
+          if (old.marker !== cell.marker) changedCells.set(index, 'mark');
+          else if ((!old.revealed && cell.revealed) || (!old.mine && cell.mine) || cell.exploded) changedCells.set(index, 'reveal');
+        });
+      } else if (result.action === 'reveal') {
+        after.cells.forEach((cell, index) => { if (cell.revealed) changedCells.set(index, 'reveal'); });
+      }
+      this._previousState = after;
+      this._syncTimer();
+      this._renderBoard(changedCells);
+      if (this._cheatArmed && previousHover && this._engine.phase === 'playing') {
+        this._cheatHoverCell = previousHover;
+        this._lastHintHoverIndex = previousHover.row * this._engine.columns + previousHover.column;
+        this._updateCheatRegion(previousHover.row, previousHover.column);
+      }
+      this._playSound(result.outcome || result.action);
+      if (result.action === 'reveal' && result.outcome !== 'lost') this._announce('已揭开方格。');
+      if (result.action === 'mark') this._announce('标记已更新。');
+      if (result.outcome === 'won') {
+        if (!this._completeTaskIfEligible()) this._setMessage('雷区清除，任务完成。');
+      }
+      else if (result.outcome === 'lost') this._setMessage('触发雷体，任务结束。');
+      this._emit('statechange', this.getState());
+      if (result.outcome === 'won') this._emit('won', this.getState());
+      if (result.outcome === 'lost') this._emit('lost', this.getState());
+    }
+
+    _fitBoard() {
+      if (!this._board?.parentElement) return;
+      const frame = this._board.parentElement;
+      const columns = this._engine.columns;
+      const rows = this._engine.rows;
+      const gap = 2;
+      const availableWidth = Math.max(0, frame.clientWidth - 4);
+      const availableHeight = Math.max(0, frame.clientHeight - 4);
+      const byWidth = (availableWidth - gap * (columns - 1)) / columns;
+      const byHeight = (availableHeight - gap * (rows - 1)) / rows;
+      const size = Math.max(12, Math.floor(Math.min(44, byWidth, byHeight)));
+      this._board.style.gap = `${size < 22 ? 1 : gap}px`;
+      this._board.style.setProperty('--cell-size', `${size}px`);
+      this._board.style.gridTemplateColumns = `repeat(${columns}, ${size}px)`;
+    }
+    _captureBoardForTransition() {
+      if (!this._board?.children.length) return null;
+      const ghost = this._board.cloneNode(true);
+      ghost.classList.add('board-ghost');
+      ghost.setAttribute('aria-hidden', 'true');
+      ghost.querySelectorAll('button').forEach((cell) => { cell.disabled = true; cell.tabIndex = -1; });
+      return ghost;
+    }
+    _playBoardTransition(ghost) {
+      if (!ghost || !this._board?.parentElement) return;
+      this._board.parentElement.appendChild(ghost);
+      requestAnimationFrame(() => ghost.classList.add('board-dissolving'));
+      setTimeout(() => ghost.remove(), 420);
+    }
+    _renderBoard(animateCells = new Map()) {
+      const state = this._engine.getSnapshot();
+      this._previousState = state;
+      this.shadowRoot.querySelector('.shell').dataset.phase = state.phase;
+      this._board.setAttribute('aria-rowcount', String(state.rows));
+      this._board.setAttribute('aria-colcount', String(state.columns));
+      this._board.innerHTML = state.cells.map((cell, index) => {
+        const classes = ['cell'];
+        let text = '';
+        if (cell.revealed || cell.mine) {
+          classes.push('revealed');
+          if (cell.mine) { classes.push('mine'); text = '✹'; }
+          else if (cell.value > 0) { classes.push(`n${cell.value}`); text = String(cell.value); }
+        } else if (cell.marker === 'flag') {
+          classes.push('flagged'); text = '⚑';
+        } else if (cell.marker === 'question') {
+          classes.push('question'); text = '?';
+        }
+        if (cell.exploded) classes.push('exploded');
+        if (cell.wrongFlag) classes.push('wrong-flag');
+        if (index === this._hintTargetIndex) classes.push('hint-target');
+        if (this._boardWaveIn) classes.push('wave-arrive');
+        if (animateCells.get(index) === 'mark') classes.push('mark-enter');
+        if (animateCells.get(index) === 'reveal' && (cell.revealed || cell.mine)) classes.push('reveal-enter');
+        const description = cell.exploded ? '已触发的雷' : cell.mine ? '地雷' : cell.revealed ? cell.value ? `${NUMBER_NAMES[cell.value]}个相邻雷` : '安全空格' : cell.marker === 'flag' ? '旗标' : cell.marker === 'question' ? '待确认' : '未揭开';
+        const delay = animateCells.has(index)
+          ? ` style="--arrival-delay:${Math.min((cell.row + cell.column) * 12, 220)}ms"`
+          : this._boardWaveIn ? ` style="--wave-delay:${Math.min((cell.row + cell.column) * 6, 360)}ms"` : '';
+        return `<button class="${classes.join(' ')}" type="button" role="gridcell" data-cell="${index}" data-row="${cell.row}" data-column="${cell.column}" aria-label="第 ${cell.row + 1} 行，第 ${cell.column + 1} 列，${description}" tabindex="${index === 0 ? '0' : '-1'}"${delay}>${text}</button>`;
+      }).join('');
+      this._fitBoard();
+      if (this._lossOverlay) this._lossOverlay.hidden = state.phase !== 'lost';
+      this._minesOutput.textContent = String(state.remaining).padStart(3, '0');
+      this._movesOutput.textContent = `步数 ${state.moves}`;
+      this._updateStatus(state);
+      this._updateModeButton();
+      this._updateSoundButton();
+    }
+
+    _updateStatus(state) {
+      this._messageOutput.classList.toggle('success', state.phase === 'won');
+      this._messageOutput.classList.toggle('failure', state.phase === 'lost');
+      if (state.phase === 'ready') this._setMessage('点选任意方格开始。首次点选周围安全。');
+      else if (state.phase === 'playing') this._setMessage('扫描雷区，标出你判断的雷体。');
+      else if (state.phase === 'won') this._setMessage('雷区清除，任务完成。');
+      else if (state.phase === 'lost') this._setMessage('触发雷体，任务结束。');
+    }
+
+    _setMessage(value) { this._messageOutput.textContent = value; }
+    _announce(value) { this._announcer.textContent = value; }
+    _updateModeButton() {
+      this._modeButton.textContent = this._activeMode === 'reveal' ? '当前：揭开' : '当前：标记';
+      this._modeButton.setAttribute('aria-pressed', String(this._activeMode === 'mark'));
+    }
+
+    _readSoundPreference() {
+      if (typeof this._savedSettings?.sound === 'boolean') return this._savedSettings.sound;
+      try { return localStorage.getItem('star-minesweeper-sound') !== 'off'; } catch { return true; }
+    }
+
+    _updateSoundButton() {
+      if (!this._soundButton) return;
+      this._soundButton.textContent = this._soundEnabled ? '音效：开' : '音效：关';
+      this._soundButton.setAttribute('aria-pressed', String(this._soundEnabled));
+      this._soundButton.setAttribute('aria-label', this._soundEnabled ? '关闭音效' : '开启音效');
+    }
+
+    _updatePointsUI() {
+      if (this._pointsOutput) this._pointsOutput.textContent = String(this._cheatPoints);
+      if (this._taskOpenButton) {
+        this._taskOpenButton.textContent = this._cheatTask?.status === 'active' ? '查看当前任务' : '获取点数';
+      }
+      this._updateCheatButton();
+    }
+
+    _updateCheatButton() {
+      if (!this._cheatButton) return;
+      this._cheatButton.textContent = this._cheatArmed ? '外挂：中键选解' : '外挂：启用（1点）';
+      this._cheatButton.setAttribute('aria-pressed', String(this._cheatArmed));
+      this._cheatButton.disabled = !this._cheatArmed && this._cheatPoints < 1;
+      this._cheatCancelButton.hidden = !this._cheatArmed;
+    }
+
+    _cancelCheat(refund) {
+      if (!this._cheatArmed) return;
+      this._cheatArmed = false;
+      if (refund) this._cheatPoints += 1;
+      this._clearCheatRegion();
+      this._updateCheatButton();
+      this._updatePointsUI();
+      this._persistSettings();
+      this._setMessage(refund ? '外挂已取消，点数已退还。' : '外挂已取消。');
+    }
+
+    _rollTaskDifficulty() {
+      const total = Object.values(TASK_WEIGHTS).reduce((sum, weight) => sum + weight, 0);
+      let roll = Math.random() * total;
+      for (const difficulty of ['beginner', 'intermediate', 'expert']) {
+        roll -= TASK_WEIGHTS[difficulty];
+        if (roll < 0) return difficulty;
+      }
+      return 'beginner';
+    }
+
+    _assignTask() {
+      const difficulty = this._rollTaskDifficulty();
+      this._cheatTask = { difficulty, reward: TASK_REWARDS[difficulty], status: 'active' };
+      this._taskRunCheated = false;
+      this._taskAttemptStarted = false;
+      this._persistSettings();
+      this._updatePointsUI();
+      this._updateCheatButton();
+      this._renderTaskDialog();
+      this._missionOverlay.hidden = false;
+      this._missionCard.focus();
+    }
+
+    _openTaskDialog() {
+      if (!this._cheatTask || this._cheatTask.status === 'complete') {
+        this._assignTask();
+        return;
+      }
+      this._renderTaskDialog();
+      this._missionOverlay.hidden = false;
+      this._missionCard.focus();
+    }
+
+    _renderTaskDialog() {
+      const task = this._cheatTask;
+      if (!task) return;
+      const label = PRESETS[task.difficulty].label;
+      if (task.status === 'complete') {
+        this._missionCopy.textContent = `已完成${label}任务，无外挂通关成功。`;
+        this._missionDetail.textContent = `奖励 ${task.reward} 点已加入外挂点数。`;
+        this._missionAction.textContent = '获取下一项任务';
+      } else {
+        this._missionCopy.textContent = `无外挂通过${label}难度，即可获得 ${task.reward} 点外挂点数。`;
+        this._missionDetail.textContent = this._taskRunCheated
+          ? '当前挑战已经使用外挂；重新挑战即可重新计算。'
+          : this._taskAttemptStarted
+            ? '任务进行中。胜利时必须处于指定难度，且本局没有使用外挂。'
+            : '任务难度随机抽取；难度越高，抽中权重越低。';
+        this._missionAction.textContent = this._taskRunCheated
+          ? '重新挑战'
+          : this._taskAttemptStarted ? '重新开始挑战' : '开始挑战';
+      }
+      this._missionTitle.textContent = '外挂点数任务';
+    }
+
+    _startTaskChallenge() {
+      const task = this._cheatTask;
+      if (!task || task.status !== 'active') return;
+      this._taskAttemptStarted = true;
+      this._taskRunCheated = false;
+      this._closeTaskDialog();
+      this.newGame({ ...PRESETS[task.difficulty], difficulty: task.difficulty });
+      this._setMessage(`任务开始：无外挂通过${PRESETS[task.difficulty].label}难度。`);
+    }
+
+    _closeTaskDialog() {
+      this._missionOverlay.hidden = true;
+      this._taskOpenButton?.focus();
+    }
+
+    _completeTaskIfEligible() {
+      const task = this._cheatTask;
+      if (!task || task.status !== 'active' || !this._taskAttemptStarted) return false;
+      if (this._difficulty !== task.difficulty) {
+        this._setMessage(`本局胜利，但任务要求${PRESETS[task.difficulty].label}难度。`);
+        return true;
+      }
+      if (this._taskRunCheated) {
+        this._setMessage('本局胜利，但挑战中使用过外挂；重试任务即可继续。');
+        return true;
+      }
+      this._cheatPoints += task.reward;
+      task.status = 'complete';
+      this._taskAttemptStarted = false;
+      this._persistSettings();
+      this._updatePointsUI();
+      this._renderTaskDialog();
+      this._missionOverlay.hidden = false;
+      this._setMessage(`任务完成，获得 ${task.reward} 点外挂点数。`);
+      return true;
+    }
+
+    _playSound(kind, force = false) {
+      if (!this._soundEnabled && !force) return;
+      const AudioContextClass = globalThis.AudioContext || globalThis.webkitAudioContext;
+      if (!AudioContextClass) return;
+      try {
+        this._audioContext ||= new AudioContextClass();
+        const context = this._audioContext;
+        const play = () => {
+          if (!force && !this._soundEnabled) return;
+          this._scheduleSound(context, kind);
+        };
+        if (context.state === 'running') play();
+        else context.resume().then(play).catch(() => {});
+      } catch {}
+    }
+
+    _scheduleSound(context, kind) {
+      try {
+        const tone = (startHz, endHz, duration = 0.075, delay = 0, type = 'sine', volume = 0.12) => {
+          const start = context.currentTime + delay;
+          const oscillator = context.createOscillator();
+          const gain = context.createGain();
+          oscillator.type = type;
+          oscillator.frequency.setValueAtTime(startHz, start);
+          oscillator.frequency.exponentialRampToValueAtTime(Math.max(1, endHz), start + duration);
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.exponentialRampToValueAtTime(volume * 1.3, start + 0.012);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+          oscillator.connect(gain);
+          gain.connect(context.destination);
+          oscillator.start(start);
+          oscillator.stop(start + duration + 0.015);
+        };
+        if (kind === 'won') {
+          [523, 659, 784, 1047].forEach((note, index) => tone(note, note * 1.015, 0.14, index * 0.09, 'sine', 0.09));
+        } else if (kind === 'lost') {
+          tone(280, 115, 0.32, 0, 'triangle', 0.14);
+          tone(185, 82, 0.38, 0.09, 'sine', 0.1);
+          this._playExplosionNoise(context);
+        } else if (kind === 'mark') {
+          tone(680, 850, 0.09, 0, 'triangle', 0.13);
+        } else if (kind === 'chord') {
+          tone(480, 720, 0.11, 0, 'sine', 0.12);
+          tone(720, 950, 0.12, 0.05, 'sine', 0.09);
+        } else if (kind === 'restart' || kind === 'toggle') {
+          tone(kind === 'restart' ? 360 : 540, kind === 'restart' ? 540 : 720, 0.11, 0, 'sine', 0.13);
+        } else {
+          tone(460, 620, 0.09, 0, 'sine', 0.11);
+        }
+      } catch {}
+    }
+
+    _playExplosionNoise(context) {
+      try {
+        const duration = 0.42;
+        const buffer = context.createBuffer(1, Math.floor(context.sampleRate * duration), context.sampleRate);
+        const samples = buffer.getChannelData(0);
+        for (let index = 0; index < samples.length; index += 1) samples[index] = Math.random() * 2 - 1;
+
+        const source = context.createBufferSource();
+        const filter = context.createBiquadFilter();
+        const gain = context.createGain();
+        source.buffer = buffer;
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(1900, context.currentTime);
+        filter.frequency.exponentialRampToValueAtTime(140, context.currentTime + duration);
+        filter.Q.value = 0.8;
+        gain.gain.setValueAtTime(0.0001, context.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.18 * 1.3, context.currentTime + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + duration);
+        source.connect(filter);
+        filter.connect(gain);
+        gain.connect(context.destination);
+        source.start();
+        source.stop(context.currentTime + duration + 0.02);
+      } catch {}
+    }
+
+    _syncTimer() {
+      const phase = this._engine.phase;
+      if (phase === 'playing' && !this._timerHandle) {
+        if (this._timer === 0 && this._engine.startedAt) this._timer = Math.max(0, Math.floor((Date.now() - this._engine.startedAt) / 1000));
+        this._timerHandle = setInterval(() => {
+          this._timer = Math.floor((Date.now() - this._engine.startedAt) / 1000);
+          this._timeOutput.textContent = String(Math.min(999, this._timer)).padStart(3, '0');
+        }, 250);
+      } else if (phase === 'won' || phase === 'lost') {
+        if (this._engine.startedAt && this._engine.finishedAt) this._timer = Math.floor((this._engine.finishedAt - this._engine.startedAt) / 1000);
+        this._stopTimer();
+      }
+      this._timeOutput.textContent = String(Math.min(999, this._timer)).padStart(3, '0');
+    }
+
+    _stopTimer() {
+      if (this._timerHandle) clearInterval(this._timerHandle);
+      this._timerHandle = null;
+    }
+
+    _clearLongPress() {
+      if (this._longPressHandle) clearTimeout(this._longPressHandle);
+      this._longPressHandle = null;
+    }
+
+    _emit(suffix, detail) {
+      this.dispatchEvent(new CustomEvent(`star-minesweeper:${suffix}`, { detail, bubbles: true, composed: true }));
+    }
+  }
+
+  customElements.define('star-minesweeper', StarMinesweeper);
+  globalThis.StarCompanionMinesweeper = globalThis.StarCompanionMinesweeper || {};
+  globalThis.StarCompanionMinesweeper.Element = StarMinesweeper;
+})();
+
+</script>
+</head>
+<body>
+  <main>
+    <star-minesweeper difficulty="beginner"></star-minesweeper>
+  </main>
+</body>
+</html>
+
+
+
+
+
+
+

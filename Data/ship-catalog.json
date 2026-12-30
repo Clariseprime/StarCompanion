@@ -1,0 +1,1640 @@
+[
+  {
+    "id": "gpt-home:ORIGIN 100I",
+    "nameEnglish": "Origin 100i",
+    "nameChinese": "100i",
+    "manufacturer": "起源跃动",
+    "role": "初级 / 探路",
+    "size": "寄生/微型",
+    "dimensions": "19 m × 12 m × 5 m"
+  },
+  {
+    "id": "gpt-home:ORIGIN 125A",
+    "nameEnglish": "Origin 125a",
+    "nameChinese": "125a",
+    "manufacturer": "起源跃动",
+    "role": "轻型战斗机",
+    "size": "寄生/微型",
+    "dimensions": "19 m × 12 m × 5 m"
+  },
+  {
+    "id": "gpt-home:ORIGIN 135C",
+    "nameEnglish": "Origin 135c",
+    "nameChinese": "135c",
+    "manufacturer": "起源跃动",
+    "role": "轻型货运",
+    "size": "寄生/微型",
+    "dimensions": "19 m × 12 m × 5 m"
+  },
+  {
+    "id": "gpt-home:ORIGIN 300I",
+    "nameEnglish": "Origin 300i",
+    "nameChinese": "300i",
+    "manufacturer": "起源跃动",
+    "role": "豪华观光",
+    "size": "小型",
+    "dimensions": "27 m × 17 m × 8 m"
+  },
+  {
+    "id": "gpt-home:ORIGIN 315P",
+    "nameEnglish": "Origin 315p",
+    "nameChinese": "315p",
+    "manufacturer": "起源跃动",
+    "role": "探路",
+    "size": "小型",
+    "dimensions": "27 m × 17 m × 8 m"
+  },
+  {
+    "id": "gpt-home:ORIGIN 325A",
+    "nameEnglish": "Origin 325a",
+    "nameChinese": "325a",
+    "manufacturer": "起源跃动",
+    "role": "截击机",
+    "size": "小型",
+    "dimensions": "27.5 m × 17 m × 8 m"
+  },
+  {
+    "id": "gpt-home:ORIGIN 350R",
+    "nameEnglish": "Origin 350r",
+    "nameChinese": "350r",
+    "manufacturer": "起源跃动",
+    "role": "竞速",
+    "size": "小型",
+    "dimensions": "27 m × 17 m × 8 m"
+  },
+  {
+    "id": "gpt-home:ORIGIN 400I",
+    "nameEnglish": "Origin 400i",
+    "nameChinese": "400i",
+    "manufacturer": "起源跃动",
+    "role": "远征",
+    "size": "大型",
+    "dimensions": "56 m × 32 m × 12.5 m"
+  },
+  {
+    "id": "gpt-home:ORIGIN 600I",
+    "nameEnglish": "Origin 600i",
+    "nameChinese": "600i",
+    "manufacturer": "起源跃动",
+    "role": "远征",
+    "size": "大型",
+    "dimensions": "91.5 m × 52 m × 17 m"
+  },
+  {
+    "id": "gpt-home:ORIGIN 600I 2951 BIS",
+    "nameEnglish": "Origin 600i 2951 BIS",
+    "nameChinese": "600i 2951展会最佳版",
+    "manufacturer": "起源跃动",
+    "role": "远征",
+    "size": "大型",
+    "dimensions": "91.5 m × 52 m × 17 m"
+  },
+  {
+    "id": "gpt-home:ORIGIN 600I TOURING",
+    "nameEnglish": "Origin 600i Touring",
+    "nameChinese": "600i 旅行版",
+    "manufacturer": "起源跃动",
+    "role": "豪华观光",
+    "size": "大型",
+    "dimensions": "91.5 m × 52 m × 17 m"
+  },
+  {
+    "id": "gpt-home:ORIGIN 85X LIMITED",
+    "nameEnglish": "Origin 85X Limited",
+    "nameChinese": "85X 限量版",
+    "manufacturer": "起源跃动",
+    "role": "观光",
+    "size": "寄生/微型",
+    "dimensions": "14 m × 13.5 m × 4 m"
+  },
+  {
+    "id": "gpt-home:ORIGIN 890 JUMP",
+    "nameEnglish": "Origin 890 Jump",
+    "nameChinese": "890 跃动",
+    "manufacturer": "起源跃动",
+    "role": "豪华观光",
+    "size": "超大型",
+    "dimensions": "210 m × 80 m × 45 m"
+  },
+  {
+    "id": "gpt-home:RSI APOLLO TRIAGE",
+    "nameEnglish": "RSI Apollo Triage",
+    "nameChinese": "阿波罗 分诊",
+    "manufacturer": "罗伯茨航天工业",
+    "role": "医疗",
+    "size": "大型",
+    "dimensions": "73 m × 54 m × 14 m"
+  },
+  {
+    "id": "gpt-home:RSI APOLLO MEDIVAC",
+    "nameEnglish": "RSI Apollo Medivac",
+    "nameChinese": "阿波罗 医疗",
+    "manufacturer": "罗伯茨航天工业",
+    "role": "医疗",
+    "size": "大型",
+    "dimensions": "73 m × 54 m × 14 m"
+  },
+  {
+    "id": "gpt-home:ANVIL ASGARD",
+    "nameEnglish": "Anvil Asgard",
+    "nameChinese": "阿斯加德",
+    "manufacturer": "铁砧航天",
+    "role": "运兵船",
+    "size": "大型",
+    "dimensions": "48 m × 38 m × 12 m"
+  },
+  {
+    "id": "gpt-home:AEGIS RETALIATOR",
+    "nameEnglish": "Aegis Retaliator",
+    "nameChinese": "报复者",
+    "manufacturer": "圣盾动力",
+    "role": "模块化",
+    "size": "大型",
+    "dimensions": "70.5 m × 44 m × 13.5 m"
+  },
+  {
+    "id": "gpt-home:RSI POLARIS",
+    "nameEnglish": "RSI Polaris",
+    "nameChinese": "北极星",
+    "manufacturer": "罗伯茨航天工业",
+    "role": "轻型护卫舰",
+    "size": "超大型",
+    "dimensions": "181 m × 87 m × 40 m"
+  },
+  {
+    "id": "gpt-home:MISC FORTUNE",
+    "nameEnglish": "MISC Fortune",
+    "nameChinese": "财运",
+    "manufacturer": "武藏株式会社",
+    "role": "轻型回收",
+    "size": "小型",
+    "dimensions": "26.5 m × 16.5 m × 8 m"
+  },
+  {
+    "id": "gpt-home:AEGIS HAMMERHEAD",
+    "nameEnglish": "Aegis Hammerhead",
+    "nameChinese": "锤头鲨",
+    "manufacturer": "圣盾动力",
+    "role": "重型炮艇",
+    "size": "大型",
+    "dimensions": "120 m × 72 m × 16 m"
+  },
+  {
+    "id": "gpt-home:AEGIS HAMMERHEAD 2949 BEST IN SHOW EDITION",
+    "nameEnglish": "Aegis Hammerhead 2949 Best In Show Edition",
+    "nameChinese": "锤头鲨 2949展会最佳版",
+    "manufacturer": "圣盾动力",
+    "role": "重型炮艇",
+    "size": "大型",
+    "dimensions": "120 m × 72 m × 16 m"
+  },
+  {
+    "id": "gpt-home:CRUSADER A2 HERCULES STARLIFTER",
+    "nameEnglish": "Crusader A2 Hercules Starlifter",
+    "nameChinese": "大力神 A2 星际运输船",
+    "manufacturer": "十字军工业",
+    "role": "重型轰炸机",
+    "size": "大型",
+    "dimensions": "94 m × 70 m × 23 m"
+  },
+  {
+    "id": "gpt-home:CRUSADER C2 HERCULES STARLIFTER",
+    "nameEnglish": "Crusader C2 Hercules Starlifter",
+    "nameChinese": "大力神 C2 星际运输船",
+    "manufacturer": "十字军工业",
+    "role": "中型货运",
+    "size": "大型",
+    "dimensions": "94 m × 70 m × 23 m"
+  },
+  {
+    "id": "gpt-home:CRUSADER M2 HERCULES STARLIFTER",
+    "nameEnglish": "Crusader M2 Hercules Starlifter",
+    "nameChinese": "大力神 M2 星际运输船",
+    "manufacturer": "十字军工业",
+    "role": "中型货运",
+    "size": "大型",
+    "dimensions": "94 m × 70 m × 23 m"
+  },
+  {
+    "id": "gpt-home:ESPERIA BLADE",
+    "nameEnglish": "Esperia Blade",
+    "nameChinese": "刀锋",
+    "manufacturer": "埃斯佩里亚",
+    "role": "轻型战斗机",
+    "size": "小型",
+    "dimensions": "20.5 m × 16.5 m × 5.5 m"
+  },
+  {
+    "id": "gpt-home:DRAKE PITBULL",
+    "nameEnglish": "Drake Pitbull",
+    "nameChinese": "斗牛犬",
+    "manufacturer": "德雷克行星际",
+    "role": "寄生战斗机",
+    "size": "寄生/微型",
+    "dimensions": "6 m × 6 m × 3 m"
+  },
+  {
+    "id": "gpt-home:ESPERIA STINGER",
+    "nameEnglish": "Esperia Stinger",
+    "nameChinese": "毒刺",
+    "manufacturer": "瓦杜尔部族",
+    "role": "重型战斗机",
+    "size": "中型",
+    "dimensions": "36 m × 32 m × 11 m"
+  },
+  {
+    "id": "gpt-home:AEGIS GLADIUS",
+    "nameEnglish": "Aegis Gladius",
+    "nameChinese": "短剑",
+    "manufacturer": "圣盾动力",
+    "role": "轻型战斗机",
+    "size": "小型",
+    "dimensions": "21 m × 17.5 m × 5.5 m"
+  },
+  {
+    "id": "gpt-home:AEGIS GLADIUS PIRATE",
+    "nameEnglish": "Aegis Gladius Pirate",
+    "nameChinese": "短剑 海盗",
+    "manufacturer": "圣盾动力",
+    "role": "轻型战斗机",
+    "size": "小型",
+    "dimensions": "21 m × 17.5 m × 5.5 m"
+  },
+  {
+    "id": "gpt-home:AEGIS GLADIUS VALIANT",
+    "nameEnglish": "Aegis Gladius Valiant",
+    "nameChinese": "短剑 勇士",
+    "manufacturer": "圣盾动力",
+    "role": "轻型战斗机",
+    "size": "小型",
+    "dimensions": "21 m × 17.5 m × 5.5 m"
+  },
+  {
+    "id": "gpt-home:BANU DEFENDER",
+    "nameEnglish": "Banu Defender",
+    "nameChinese": "防卫者",
+    "manufacturer": "巴努",
+    "role": "轻型战斗机",
+    "size": "小型",
+    "dimensions": "24.5 m × 24.5 m × 5 m"
+  },
+  {
+    "id": "gpt-home:ARGO MOTH",
+    "nameEnglish": "Argo MOTH",
+    "nameChinese": "飞蛾",
+    "manufacturer": "南船座宇航",
+    "role": "中型回收",
+    "size": "中型",
+    "dimensions": "暂无数据"
+  },
+  {
+    "id": "gpt-home:AEGIS AVENGER WARLOCK",
+    "nameEnglish": "Aegis Avenger Warlock",
+    "nameChinese": "复仇者 术士",
+    "manufacturer": "圣盾动力",
+    "role": "拦截",
+    "size": "小型",
+    "dimensions": "20 m × 15 m × 6.5 m"
+  },
+  {
+    "id": "gpt-home:AEGIS AVENGER TITAN",
+    "nameEnglish": "Aegis Avenger Titan",
+    "nameChinese": "复仇者 泰坦",
+    "manufacturer": "圣盾动力",
+    "role": "轻型货运",
+    "size": "小型",
+    "dimensions": "20 m × 15 m × 6.5 m"
+  },
+  {
+    "id": "gpt-home:AEGIS AVENGER TITAN RENEGADE",
+    "nameEnglish": "Aegis Avenger Titan Renegade",
+    "nameChinese": "复仇者 泰坦变节者",
+    "manufacturer": "圣盾动力",
+    "role": "轻型货运",
+    "size": "小型",
+    "dimensions": "20 m × 15 m × 6.5 m"
+  },
+  {
+    "id": "gpt-home:AEGIS AVENGER STALKER",
+    "nameEnglish": "Aegis Avenger Stalker",
+    "nameChinese": "复仇者 追猎",
+    "manufacturer": "圣盾动力",
+    "role": "截击机",
+    "size": "小型",
+    "dimensions": "20 m × 15 m × 6.5 m"
+  },
+  {
+    "id": "gpt-home:DRAKE CUTLASS STEEL",
+    "nameEnglish": "Drake Cutlass Steel",
+    "nameChinese": "钢弯刀",
+    "manufacturer": "德雷克行星际",
+    "role": "运兵船",
+    "size": "中型",
+    "dimensions": "37.5 m × 26.5 m × 11.5 m"
+  },
+  {
+    "id": "gpt-home:DRAKE CORSAIR",
+    "nameEnglish": "Drake Corsair",
+    "nameChinese": "海盗船",
+    "manufacturer": "德雷克行星际",
+    "role": "远征",
+    "size": "大型",
+    "dimensions": "53 m × 30 m × 25 m"
+  },
+  {
+    "id": "gpt-home:RSI HERMES",
+    "nameEnglish": "RSI Hermes",
+    "nameChinese": "赫尔墨斯",
+    "manufacturer": "罗伯茨航天工业",
+    "role": "中型货运",
+    "size": "大型",
+    "dimensions": "73 m × 58 m × 14 m"
+  },
+  {
+    "id": "gpt-home:DRAKE CUTLASS BLACK",
+    "nameEnglish": "Drake Cutlass Black",
+    "nameChinese": "黑弯刀",
+    "manufacturer": "德雷克行星际",
+    "role": "轻型货运 / 中型战斗机",
+    "size": "中型",
+    "dimensions": "37.5 m × 26.5 m × 11.5 m"
+  },
+  {
+    "id": "gpt-home:DRAKE CUTLASS RED",
+    "nameEnglish": "Drake Cutlass Red",
+    "nameChinese": "红弯刀",
+    "manufacturer": "德雷克行星际",
+    "role": "医疗",
+    "size": "中型",
+    "dimensions": "37.5 m × 26.5 m × 11.5 m"
+  },
+  {
+    "id": "gpt-home:AEGIS RECLAIMER",
+    "nameEnglish": "Aegis Reclaimer",
+    "nameChinese": "回收者",
+    "manufacturer": "圣盾动力",
+    "role": "重型回收",
+    "size": "超大型",
+    "dimensions": "160 m × 120 m × 55 m"
+  },
+  {
+    "id": "gpt-home:AEGIS RECLAIMER 2949 BEST IN SHOW EDITION",
+    "nameEnglish": "Aegis Reclaimer 2949 Best In Show Edition",
+    "nameChinese": "回收者 2949展会最佳版",
+    "manufacturer": "圣盾动力",
+    "role": "重型回收",
+    "size": "超大型",
+    "dimensions": "160 m × 120 m × 55 m"
+  },
+  {
+    "id": "gpt-home:MISC HULL A",
+    "nameEnglish": "MISC Hull A",
+    "nameChinese": "货轮 A",
+    "manufacturer": "武藏株式会社",
+    "role": "轻型货运",
+    "size": "小型",
+    "dimensions": "30 m × 12.5 m × 8 m"
+  },
+  {
+    "id": "gpt-home:MISC HULL B",
+    "nameEnglish": "MISC Hull B",
+    "nameChinese": "货轮 B",
+    "manufacturer": "武藏株式会社",
+    "role": "中型货运",
+    "size": "大型",
+    "dimensions": "71 m × 16.7 m × 10.7 m"
+  },
+  {
+    "id": "gpt-home:MISC HULL C",
+    "nameEnglish": "MISC Hull C",
+    "nameChinese": "货轮 C",
+    "manufacturer": "武藏株式会社",
+    "role": "重型货运",
+    "size": "大型",
+    "dimensions": "91.17 m × 36.05 m × 26.28 m"
+  },
+  {
+    "id": "gpt-home:RSI AURORA MK I CL",
+    "nameEnglish": "RSI Aurora Mk I CL",
+    "nameChinese": "极光 Mk I CL",
+    "manufacturer": "罗伯茨航天工业",
+    "role": "轻型货运",
+    "size": "小型",
+    "dimensions": "19 m × 8.75 m × 4.5 m"
+  },
+  {
+    "id": "gpt-home:RSI AURORA MK I ES",
+    "nameEnglish": "RSI Aurora Mk I ES",
+    "nameChinese": "极光 Mk I ES",
+    "manufacturer": "罗伯茨航天工业",
+    "role": "初级 / 探路",
+    "size": "小型",
+    "dimensions": "19 m × 8.75 m × 4.5 m"
+  },
+  {
+    "id": "gpt-home:RSI AURORA MK I LN",
+    "nameEnglish": "RSI Aurora Mk I LN",
+    "nameChinese": "极光 Mk I LN",
+    "manufacturer": "罗伯茨航天工业",
+    "role": "轻型战斗机",
+    "size": "小型",
+    "dimensions": "19 m × 8.75 m × 4.5 m"
+  },
+  {
+    "id": "gpt-home:RSI AURORA MK I  LX",
+    "nameEnglish": "RSI Aurora Mk I  LX",
+    "nameChinese": "极光 Mk I LX",
+    "manufacturer": "罗伯茨航天工业",
+    "role": "探路",
+    "size": "小型",
+    "dimensions": "19 m × 8.75 m × 4.5 m"
+  },
+  {
+    "id": "gpt-home:RSI AURORA MK I MR",
+    "nameEnglish": "RSI Aurora Mk I MR",
+    "nameChinese": "极光 Mk I MR",
+    "manufacturer": "罗伯茨航天工业",
+    "role": "轻型战斗机",
+    "size": "小型",
+    "dimensions": "19 m × 8.75 m × 4.5 m"
+  },
+  {
+    "id": "gpt-home:RSI AURORA MK I SE",
+    "nameEnglish": "RSI Aurora Mk I SE",
+    "nameChinese": "极光 Mk I SE",
+    "manufacturer": "罗伯茨航天工业",
+    "role": "轻型战斗机",
+    "size": "小型",
+    "dimensions": "19 m × 8.75 m × 4.5 m"
+  },
+  {
+    "id": "gpt-home:RSI AURORA MK II",
+    "nameEnglish": "RSI Aurora Mk II",
+    "nameChinese": "极光 Mk II",
+    "manufacturer": "罗伯茨航天工业",
+    "role": "初级 / 轻型战斗机",
+    "size": "小型",
+    "dimensions": "27.7 m × 27.4 m × 8 m"
+  },
+  {
+    "id": "gpt-home:ANVIL ARROW",
+    "nameEnglish": "Anvil Arrow",
+    "nameChinese": "箭矢",
+    "manufacturer": "铁砧航天",
+    "role": "轻型战斗机",
+    "size": "小型",
+    "dimensions": "17.25 m × 12.25 m × 4.5 m"
+  },
+  {
+    "id": "gpt-home:ANVIL GLADIATOR",
+    "nameEnglish": "Anvil Gladiator",
+    "nameChinese": "角斗士",
+    "manufacturer": "铁砧航天",
+    "role": "轰炸机",
+    "size": "小型",
+    "dimensions": "22.75 m × 21 m × 6 m"
+  },
+  {
+    "id": "gpt-home:AEGIS REDEEMER",
+    "nameEnglish": "Aegis Redeemer",
+    "nameChinese": "救赎者",
+    "manufacturer": "圣盾动力",
+    "role": "炮艇",
+    "size": "大型",
+    "dimensions": "51 m × 25 m × 14 m"
+  },
+  {
+    "id": "gpt-home:ANVIL HURRICANE",
+    "nameEnglish": "Anvil Hurricane",
+    "nameChinese": "飓风",
+    "manufacturer": "铁砧航天",
+    "role": "重型战斗机",
+    "size": "小型",
+    "dimensions": "暂无数据"
+  },
+  {
+    "id": "gpt-home:AEGIS SABRE",
+    "nameEnglish": "Aegis Sabre",
+    "nameChinese": "军刀",
+    "manufacturer": "圣盾动力",
+    "role": "隐形战斗机",
+    "size": "小型",
+    "dimensions": "24.5 m × 24.5 m × 5 m"
+  },
+  {
+    "id": "gpt-home:AEGIS SABRE RAVEN",
+    "nameEnglish": "Aegis Sabre Raven",
+    "nameChinese": "军刀 渡鸦",
+    "manufacturer": "圣盾动力",
+    "role": "拦截",
+    "size": "小型",
+    "dimensions": "24.5 m × 24.5 m × 5 m"
+  },
+  {
+    "id": "gpt-home:AEGIS SABRE COMET",
+    "nameEnglish": "Aegis Sabre Comet",
+    "nameChinese": "军刀 彗星",
+    "manufacturer": "圣盾动力",
+    "role": "隐形战斗机",
+    "size": "小型",
+    "dimensions": "24.5 m × 24.5 m × 5 m"
+  },
+  {
+    "id": "gpt-home:AEGIS SABRE FIREBIRD",
+    "nameEnglish": "Aegis Sabre Firebird",
+    "nameChinese": "军刀 火鸟",
+    "manufacturer": "圣盾动力",
+    "role": "隐形战斗机",
+    "size": "小型",
+    "dimensions": "24.5 m × 24.5 m × 5 m"
+  },
+  {
+    "id": "gpt-home:AEGIS SABRE PEREGRINE",
+    "nameEnglish": "Aegis Sabre Peregrine",
+    "nameChinese": "军刀 游隼",
+    "manufacturer": "圣盾动力",
+    "role": "竞速",
+    "size": "小型",
+    "dimensions": "24.5 m × 24.5 m × 5 m"
+  },
+  {
+    "id": "gpt-home:AOPOA KHARTU-AL",
+    "nameEnglish": "Aopoa Khartu-al",
+    "nameChinese": "卡图",
+    "manufacturer": "奥波亚",
+    "role": "轻型战斗机",
+    "size": "中型",
+    "dimensions": "32 m × 13.5 m × 8.75 m"
+  },
+  {
+    "id": "gpt-home:MISC PROSPECTOR",
+    "nameEnglish": "MISC Prospector",
+    "nameChinese": "勘探者",
+    "manufacturer": "武藏株式会社",
+    "role": "轻型采矿",
+    "size": "小型",
+    "dimensions": "26.5 m × 16.5 m × 8 m"
+  },
+  {
+    "id": "gpt-home:ANVIL CARRACK",
+    "nameEnglish": "Anvil Carrack",
+    "nameChinese": "克拉克",
+    "manufacturer": "铁砧航天",
+    "role": "远征",
+    "size": "大型",
+    "dimensions": "126 m × 74 m × 30 m"
+  },
+  {
+    "id": "gpt-home:ANVIL CARRACK EXPEDITION",
+    "nameEnglish": "Anvil Carrack Expedition",
+    "nameChinese": "克拉克 远征版",
+    "manufacturer": "铁砧航天",
+    "role": "远征",
+    "size": "大型",
+    "dimensions": "126 m × 74 m × 30 m"
+  },
+  {
+    "id": "gpt-home:DRAKE CLIPPER",
+    "nameEnglish": "Drake Clipper",
+    "nameChinese": "快帆",
+    "manufacturer": "德雷克行星际",
+    "role": "多用途",
+    "size": "小型",
+    "dimensions": "26.5 m × 21 m × 18 m"
+  },
+  {
+    "id": "gpt-home:MIRAI FURY",
+    "nameEnglish": "Mirai Fury",
+    "nameChinese": "狂怒",
+    "manufacturer": "未来",
+    "role": "寄生战斗机",
+    "size": "寄生/微型",
+    "dimensions": "7 m × 5.4 m × 3 m"
+  },
+  {
+    "id": "gpt-home:MIRAI FURY LX",
+    "nameEnglish": "Mirai Fury LX",
+    "nameChinese": "狂怒 LX",
+    "manufacturer": "未来",
+    "role": "竞速",
+    "size": "寄生/微型",
+    "dimensions": "7 m × 5.4 m × 3 m"
+  },
+  {
+    "id": "gpt-home:MIRAI FURY MX",
+    "nameEnglish": "Mirai Fury MX",
+    "nameChinese": "狂怒 MX",
+    "manufacturer": "未来",
+    "role": "寄生战斗机",
+    "size": "寄生/微型",
+    "dimensions": "7 m × 5.4 m × 3 m"
+  },
+  {
+    "id": "gpt-home:AEGIS TIBURON",
+    "nameEnglish": "Aegis Tiburon",
+    "nameChinese": "狂鲨",
+    "manufacturer": "圣盾动力",
+    "role": "重型炮艇",
+    "size": "大型",
+    "dimensions": "暂无数据"
+  },
+  {
+    "id": "gpt-home:DRAKE CUTLASS BLUE",
+    "nameEnglish": "Drake Cutlass Blue",
+    "nameChinese": "蓝弯刀",
+    "manufacturer": "德雷克行星际",
+    "role": "拦截",
+    "size": "中型",
+    "dimensions": "37.5 m × 26.5 m × 11.5 m"
+  },
+  {
+    "id": "gpt-home:ESPERIA TALON",
+    "nameEnglish": "Esperia Talon",
+    "nameChinese": "利爪",
+    "manufacturer": "埃斯佩里亚",
+    "role": "轻型战斗机",
+    "size": "寄生/微型",
+    "dimensions": "24 m × 15 m × 8 m"
+  },
+  {
+    "id": "gpt-home:ESPERIA TALON SHRIKE",
+    "nameEnglish": "Esperia Talon Shrike",
+    "nameChinese": "利爪 伯劳",
+    "manufacturer": "埃斯佩里亚",
+    "role": "轻型战斗机",
+    "size": "寄生/微型",
+    "dimensions": "24 m × 15 m × 8 m"
+  },
+  {
+    "id": "gpt-home:ANVIL HAWK",
+    "nameEnglish": "Anvil Hawk",
+    "nameChinese": "猎鹰",
+    "manufacturer": "铁砧航天",
+    "role": "轻型战斗机",
+    "size": "小型",
+    "dimensions": "暂无数据"
+  },
+  {
+    "id": "gpt-home:RSI METEOR",
+    "nameEnglish": "RSI Meteor",
+    "nameChinese": "流星",
+    "manufacturer": "罗伯茨航天工业",
+    "role": "中型战斗机",
+    "size": "小型",
+    "dimensions": "30 m × 17 m × 7.5 m"
+  },
+  {
+    "id": "gpt-home:DRAKE BUCCANEER",
+    "nameEnglish": "Drake Buccaneer",
+    "nameChinese": "掠夺者",
+    "manufacturer": "德雷克行星际",
+    "role": "轻型战斗机",
+    "size": "小型",
+    "dimensions": "16.75 m × 15.25 m × 5.5 m"
+  },
+  {
+    "id": "gpt-home:DRAKE CATERPILLAR",
+    "nameEnglish": "Drake Caterpillar",
+    "nameChinese": "毛虫",
+    "manufacturer": "德雷克行星际",
+    "role": "中型货运",
+    "size": "大型",
+    "dimensions": "111.5 m × 39.5 m × 13.4 m"
+  },
+  {
+    "id": "gpt-home:DRAKE CATERPILLAR PIRATE",
+    "nameEnglish": "Drake Caterpillar Pirate",
+    "nameChinese": "毛虫 海盗",
+    "manufacturer": "德雷克行星际",
+    "role": "中型货运",
+    "size": "大型",
+    "dimensions": "111.5 m × 39.5 m × 13.4 m"
+  },
+  {
+    "id": "gpt-home:DRAKE GOLEM",
+    "nameEnglish": "Drake Golem",
+    "nameChinese": "魔像",
+    "manufacturer": "德雷克行星际",
+    "role": "初级 / 轻型采矿",
+    "size": "小型",
+    "dimensions": "15.5 m × 7 m × 5 m"
+  },
+  {
+    "id": "gpt-home:DRAKE GOLEM OX",
+    "nameEnglish": "Drake Golem OX",
+    "nameChinese": "魔像 OX",
+    "manufacturer": "德雷克行星际",
+    "role": "轻型货运",
+    "size": "小型",
+    "dimensions": "15.5 m × 7 m × 5 m"
+  },
+  {
+    "id": "gpt-home:CRUSADER MERCURY STAR RUNNER",
+    "nameEnglish": "Crusader Mercury Star Runner",
+    "nameChinese": "墨丘利 星际快运船",
+    "manufacturer": "十字军工业",
+    "role": "中型货运",
+    "size": "大型",
+    "dimensions": "55 m × 51 m × 19 m"
+  },
+  {
+    "id": "gpt-home:ARGO RAFT",
+    "nameEnglish": "Argo RAFT",
+    "nameChinese": "木筏",
+    "manufacturer": "南船座宇航",
+    "role": "中型货运",
+    "size": "中型",
+    "dimensions": "39.5 m × 23 m × 12 m"
+  },
+  {
+    "id": "gpt-home:ANVIL VALKYRIE",
+    "nameEnglish": "Anvil Valkyrie",
+    "nameChinese": "女武神",
+    "manufacturer": "铁砧航天",
+    "role": "运兵船",
+    "size": "大型",
+    "dimensions": "48 m × 38 m × 12 m"
+  },
+  {
+    "id": "gpt-home:ESPERIA PROWLER",
+    "nameEnglish": "Esperia Prowler",
+    "nameChinese": "徘徊者",
+    "manufacturer": "埃斯佩里亚",
+    "role": "运兵船",
+    "size": "中型",
+    "dimensions": "34 m × 32 m × 15 m"
+  },
+  {
+    "id": "gpt-home:ESPERIA PROWLER UTILITY",
+    "nameEnglish": "Esperia Prowler Utility",
+    "nameChinese": "徘徊者 多功能",
+    "manufacturer": "埃斯佩里亚",
+    "role": "轻型货运",
+    "size": "中型",
+    "dimensions": "34 m × 32 m × 15 m"
+  },
+  {
+    "id": "gpt-home:AEGIS ECLIPSE",
+    "nameEnglish": "Aegis Eclipse",
+    "nameChinese": "日蚀",
+    "manufacturer": "圣盾动力",
+    "role": "隐形轰炸机",
+    "size": "小型",
+    "dimensions": "24.5 m × 24.5 m × 5 m"
+  },
+  {
+    "id": "gpt-home:AOPOA SAN'TOK.YĀI",
+    "nameEnglish": "Aopoa San'tok.yāi",
+    "nameChinese": "桑托起亚",
+    "manufacturer": "奥波亚",
+    "role": "中型战斗机",
+    "size": "小型",
+    "dimensions": "24 m × 23 m × 23 m"
+  },
+  {
+    "id": "gpt-home:ANVIL PALADIN",
+    "nameEnglish": "Anvil Paladin",
+    "nameChinese": "圣骑士",
+    "manufacturer": "铁砧航天",
+    "role": "炮艇",
+    "size": "大型",
+    "dimensions": "暂无数据"
+  },
+  {
+    "id": "gpt-home:MIRAI GUARDIAN",
+    "nameEnglish": "Mirai Guardian",
+    "nameChinese": "守护者",
+    "manufacturer": "未来",
+    "role": "重型战斗机",
+    "size": "小型",
+    "dimensions": "24.3 m × 16.3 m × 9.1 m"
+  },
+  {
+    "id": "gpt-home:MIRAI GUARDIAN MX",
+    "nameEnglish": "Mirai Guardian MX",
+    "nameChinese": "守护者 MX",
+    "manufacturer": "未来",
+    "role": "重型战斗机",
+    "size": "小型",
+    "dimensions": "26 m × 17 m × 10 m"
+  },
+  {
+    "id": "gpt-home:MIRAI GUARDIAN QI",
+    "nameEnglish": "Mirai Guardian QI",
+    "nameChinese": "守护者 QI",
+    "manufacturer": "未来",
+    "role": "拦截",
+    "size": "小型",
+    "dimensions": "24.3 m × 16.3 m × 9.1 m"
+  },
+  {
+    "id": "gpt-home:ANVIL TERRAPIN",
+    "nameEnglish": "Anvil Terrapin",
+    "nameChinese": "水龟",
+    "manufacturer": "铁砧航天",
+    "role": "探路",
+    "size": "小型",
+    "dimensions": "20 m × 16.5 m × 7.5 m"
+  },
+  {
+    "id": "gpt-home:ANVIL TERRAPIN MEDIC",
+    "nameEnglish": "Anvil Terrapin Medic",
+    "nameChinese": "水龟 医疗",
+    "manufacturer": "铁砧航天",
+    "role": "医疗",
+    "size": "小型",
+    "dimensions": "20 m × 16.5 m × 7.5 m"
+  },
+  {
+    "id": "gpt-home:VANDUUL SCYTHE",
+    "nameEnglish": "Vanduul Scythe",
+    "nameChinese": "死镰",
+    "manufacturer": "埃斯佩里亚",
+    "role": "中型战斗机",
+    "size": "中型",
+    "dimensions": "33 m × 24 m × 9 m"
+  },
+  {
+    "id": "gpt-home:GATAC SYULEN",
+    "nameEnglish": "Gatac Syulen",
+    "nameChinese": "速伦",
+    "manufacturer": "盖塔克制造",
+    "role": "初级 / 探路",
+    "size": "中型",
+    "dimensions": "暂无数据"
+  },
+  {
+    "id": "gpt-home:RSI MANTIS",
+    "nameEnglish": "RSI Mantis",
+    "nameChinese": "螳螂",
+    "manufacturer": "罗伯茨航天工业",
+    "role": "拦截",
+    "size": "小型",
+    "dimensions": "30 m × 17 m × 7.5 m"
+  },
+  {
+    "id": "gpt-home:MIRAI RAZOR",
+    "nameEnglish": "Mirai Razor",
+    "nameChinese": "剃刀",
+    "manufacturer": "未来",
+    "role": "竞速",
+    "size": "寄生/微型",
+    "dimensions": "12.5 m × 9 m × 3 m"
+  },
+  {
+    "id": "gpt-home:MIRAI RAZOR EX",
+    "nameEnglish": "Mirai Razor EX",
+    "nameChinese": "剃刀 EX",
+    "manufacturer": "未来",
+    "role": "隐形战斗机",
+    "size": "寄生/微型",
+    "dimensions": "12.5 m × 9 m × 3 m"
+  },
+  {
+    "id": "gpt-home:MIRAI RAZOR LX",
+    "nameEnglish": "Mirai Razor LX",
+    "nameChinese": "剃刀 LX",
+    "manufacturer": "未来",
+    "role": "竞速",
+    "size": "寄生/微型",
+    "dimensions": "12.5 m × 9 m × 3 m"
+  },
+  {
+    "id": "gpt-home:RSI SCORPIUS",
+    "nameEnglish": "RSI Scorpius",
+    "nameChinese": "天蝎座",
+    "manufacturer": "罗伯茨航天工业",
+    "role": "重型战斗机",
+    "size": "小型",
+    "dimensions": "32 m × 24 m × 13 m"
+  },
+  {
+    "id": "gpt-home:RSI SCORPIUS ANTARES",
+    "nameEnglish": "RSI Scorpius Antares",
+    "nameChinese": "天蝎座 蝎心",
+    "manufacturer": "罗伯茨航天工业",
+    "role": "重型战斗机",
+    "size": "小型",
+    "dimensions": "32 m × 24 m × 13 m"
+  },
+  {
+    "id": "gpt-home:DRAKE IRONCLAD",
+    "nameEnglish": "Drake Ironclad",
+    "nameChinese": "铁甲",
+    "manufacturer": "德雷克行星际",
+    "role": "重型货运",
+    "size": "大型",
+    "dimensions": "111.5 m × 39.5 m × 13.4 m"
+  },
+  {
+    "id": "gpt-home:DRAKE IRONCLAD ASSAULT",
+    "nameEnglish": "Drake Ironclad Assault",
+    "nameChinese": "铁甲 突袭",
+    "manufacturer": "德雷克行星际",
+    "role": "重型运兵船",
+    "size": "大型",
+    "dimensions": "111.5 m × 39.5 m × 13.4 m"
+  },
+  {
+    "id": "gpt-home:DRAKE VULTURE",
+    "nameEnglish": "Drake Vulture",
+    "nameChinese": "秃鹫",
+    "manufacturer": "德雷克行星际",
+    "role": "轻型回收",
+    "size": "小型",
+    "dimensions": "34 m × 16 m × 9 m"
+  },
+  {
+    "id": "gpt-home:CRUSADER INTREPID",
+    "nameEnglish": "Crusader Intrepid",
+    "nameChinese": "无畏",
+    "manufacturer": "十字军工业",
+    "role": "初级 / 轻型货运",
+    "size": "小型",
+    "dimensions": "23.07 m × 20.18 m × 6.13 m"
+  },
+  {
+    "id": "gpt-home:AEGIS VANGUARD WARDEN",
+    "nameEnglish": "Aegis Vanguard Warden",
+    "nameChinese": "先锋 典狱长",
+    "manufacturer": "圣盾动力",
+    "role": "重型战斗机",
+    "size": "中型",
+    "dimensions": "48 m × 40 m × 9.5 m"
+  },
+  {
+    "id": "gpt-home:AEGIS VANGUARD SENTINEL",
+    "nameEnglish": "Aegis Vanguard Sentinel",
+    "nameChinese": "先锋 哨兵",
+    "manufacturer": "圣盾动力",
+    "role": "重型战斗机 / 轰炸机",
+    "size": "中型",
+    "dimensions": "48 m × 40 m × 9.5 m"
+  },
+  {
+    "id": "gpt-home:AEGIS VANGUARD HARBINGER",
+    "nameEnglish": "Aegis Vanguard Harbinger",
+    "nameChinese": "先锋 先驱",
+    "manufacturer": "圣盾动力",
+    "role": "重型战斗机 / 轰炸机",
+    "size": "中型",
+    "dimensions": "48 m × 40 m × 9.5 m"
+  },
+  {
+    "id": "gpt-home:AEGIS VANGUARD HOPLITE",
+    "nameEnglish": "Aegis Vanguard Hoplite",
+    "nameChinese": "先锋 重装兵",
+    "manufacturer": "圣盾动力",
+    "role": "运兵船",
+    "size": "中型",
+    "dimensions": "48 m × 40 m × 9.5 m"
+  },
+  {
+    "id": "gpt-home:DRAKE CUTTER",
+    "nameEnglish": "Drake Cutter",
+    "nameChinese": "小刀",
+    "manufacturer": "德雷克行星际",
+    "role": "初级 / 探路",
+    "size": "小型",
+    "dimensions": "20 m × 16 m × 6 m"
+  },
+  {
+    "id": "gpt-home:DRAKE CUTTER RAMBLER",
+    "nameEnglish": "Drake Cutter Rambler",
+    "nameChinese": "小刀 漫步者",
+    "manufacturer": "德雷克行星际",
+    "role": "远征",
+    "size": "小型",
+    "dimensions": "20 m × 16 m × 6 m"
+  },
+  {
+    "id": "gpt-home:DRAKE CUTTER SCOUT",
+    "nameEnglish": "Drake Cutter Scout",
+    "nameChinese": "小刀 侦察兵",
+    "manufacturer": "德雷克行星际",
+    "role": "探路",
+    "size": "小型",
+    "dimensions": "20 m × 16 m × 6 m"
+  },
+  {
+    "id": "gpt-home:MISC RELIANT KORE",
+    "nameEnglish": "MISC Reliant Kore",
+    "nameChinese": "信赖 基础",
+    "manufacturer": "武藏株式会社",
+    "role": "初级 / 轻型货运",
+    "size": "中型",
+    "dimensions": "28.5 m × 14.75 m × 4.5 m"
+  },
+  {
+    "id": "gpt-home:MISC RELIANT SEN",
+    "nameEnglish": "MISC Reliant Sen",
+    "nameChinese": "信赖 科考",
+    "manufacturer": "武藏株式会社",
+    "role": "轻型科研",
+    "size": "中型",
+    "dimensions": "28.5 m × 14.75 m × 4.5 m"
+  },
+  {
+    "id": "gpt-home:MISC RELIANT TANA",
+    "nameEnglish": "MISC Reliant Tana",
+    "nameChinese": "信赖 武装",
+    "manufacturer": "武藏株式会社",
+    "role": "轻型战斗机",
+    "size": "中型",
+    "dimensions": "28.5 m × 14.75 m × 4.5 m"
+  },
+  {
+    "id": "gpt-home:MISC RELIANT MAKO",
+    "nameEnglish": "MISC Reliant Mako",
+    "nameChinese": "信赖 新闻",
+    "manufacturer": "武藏株式会社",
+    "role": "新闻采集",
+    "size": "中型",
+    "dimensions": "28.5 m × 14.75 m × 4.5 m"
+  },
+  {
+    "id": "gpt-home:DRAKE HERALD",
+    "nameEnglish": "Drake Herald",
+    "nameChinese": "信使",
+    "manufacturer": "德雷克行星际",
+    "role": "中型数据传输",
+    "size": "小型",
+    "dimensions": "24.75 m × 12.5 m × 9 m"
+  },
+  {
+    "id": "gpt-home:MISC STARLITE",
+    "nameEnglish": "MISC Starlite",
+    "nameChinese": "星光",
+    "manufacturer": "武藏株式会社",
+    "role": "轻型补给",
+    "size": "小型",
+    "dimensions": "32 m × 19.9 m × 9.07 m"
+  },
+  {
+    "id": "gpt-home:MISC STARLANCER MAX",
+    "nameEnglish": "MISC Starlancer MAX",
+    "nameChinese": "星际枪骑兵 MAX",
+    "manufacturer": "武藏株式会社",
+    "role": "中型货运",
+    "size": "大型",
+    "dimensions": "90 m × 60 m × 20 m"
+  },
+  {
+    "id": "gpt-home:MISC STARLANCER TAC",
+    "nameEnglish": "MISC Starlancer TAC",
+    "nameChinese": "星际枪骑兵 TAC",
+    "manufacturer": "武藏株式会社",
+    "role": "炮艇",
+    "size": "大型",
+    "dimensions": "90 m × 60 m × 20 m"
+  },
+  {
+    "id": "gpt-home:MISC STARFARER",
+    "nameEnglish": "MISC Starfarer",
+    "nameChinese": "星际远航者",
+    "manufacturer": "武藏株式会社",
+    "role": "重型补给",
+    "size": "大型",
+    "dimensions": "102 m × 48.5 m × 24.5 m"
+  },
+  {
+    "id": "gpt-home:MISC STARFARER GEMINI",
+    "nameEnglish": "MISC Starfarer Gemini",
+    "nameChinese": "星际远航者 双子座",
+    "manufacturer": "武藏株式会社",
+    "role": "重型补给",
+    "size": "大型",
+    "dimensions": "102 m × 48.5 m × 24.5 m"
+  },
+  {
+    "id": "gpt-home:CRUSADER A1 SPIRIT",
+    "nameEnglish": "Crusader A1 Spirit",
+    "nameChinese": "星灵 A1",
+    "manufacturer": "十字军工业",
+    "role": "轰炸机",
+    "size": "中型",
+    "dimensions": "47.5 m × 44 m × 10 m"
+  },
+  {
+    "id": "gpt-home:CRUSADER C1 SPIRIT",
+    "nameEnglish": "Crusader C1 Spirit",
+    "nameChinese": "星灵 C1",
+    "manufacturer": "十字军工业",
+    "role": "轻型货运",
+    "size": "中型",
+    "dimensions": "47.5 m × 44 m × 10 m"
+  },
+  {
+    "id": "gpt-home:RSI CONSTELLATION PHOENIX",
+    "nameEnglish": "RSI Constellation Phoenix",
+    "nameChinese": "星座 Mk IV 凤凰座",
+    "manufacturer": "罗伯茨航天工业",
+    "role": "豪华观光",
+    "size": "大型",
+    "dimensions": "63.5 m × 27.75 m × 15.25 m"
+  },
+  {
+    "id": "gpt-home:RSI CONSTELLATION PHOENIX EMERALD",
+    "nameEnglish": "RSI Constellation Phoenix Emerald",
+    "nameChinese": "星座 Mk IV 凤凰座 翡翠绿",
+    "manufacturer": "罗伯茨航天工业",
+    "role": "豪华观光",
+    "size": "大型",
+    "dimensions": "63.5 m × 27.75 m × 15.25 m"
+  },
+  {
+    "id": "gpt-home:RSI CONSTELLATION TAURUS",
+    "nameEnglish": "RSI Constellation Taurus",
+    "nameChinese": "星座 Mk IV 金牛座",
+    "manufacturer": "罗伯茨航天工业",
+    "role": "中型货运",
+    "size": "大型",
+    "dimensions": "70 m × 27.75 m × 15.25 m"
+  },
+  {
+    "id": "gpt-home:RSI CONSTELLATION AQUILA",
+    "nameEnglish": "RSI Constellation Aquila",
+    "nameChinese": "星座 Mk IV 天鹰座",
+    "manufacturer": "罗伯茨航天工业",
+    "role": "远征",
+    "size": "大型",
+    "dimensions": "63.5 m × 27.75 m × 15.25 m"
+  },
+  {
+    "id": "gpt-home:RSI CONSTELLATION ANDROMEDA",
+    "nameEnglish": "RSI Constellation Andromeda",
+    "nameChinese": "星座 Mk IV 仙女座",
+    "manufacturer": "罗伯茨航天工业",
+    "role": "中型货运 / 炮艇",
+    "size": "大型",
+    "dimensions": "63.5 m × 27.75 m × 15.25 m"
+  },
+  {
+    "id": "gpt-home:GREY'S SHIV",
+    "nameEnglish": "Grey's Shiv",
+    "nameChinese": "锈刃",
+    "manufacturer": "灰市",
+    "role": "重型战斗机",
+    "size": "中型",
+    "dimensions": "37.5 m × 26.5 m × 11.5 m"
+  },
+  {
+    "id": "gpt-home:ARGO MOLE",
+    "nameEnglish": "Argo MOLE",
+    "nameChinese": "鼹鼠",
+    "manufacturer": "南船座宇航",
+    "role": "中型采矿",
+    "size": "中型",
+    "dimensions": "45 m × 26 m × 15 m"
+  },
+  {
+    "id": "gpt-home:C.O. MUSTANG ALPHA",
+    "nameEnglish": "C.O. Mustang Alpha",
+    "nameChinese": "野马 阿尔法",
+    "manufacturer": "联合外域",
+    "role": "初级 / 轻型货运",
+    "size": "小型",
+    "dimensions": "21.5 m × 18 m × 9 m"
+  },
+  {
+    "id": "gpt-home:C.O. MUSTANG CITIZENCON 2948 EDITION",
+    "nameEnglish": "C.O. Mustang CitizenCon 2948 Edition",
+    "nameChinese": "野马 阿尔法 2948 公民控纪念版",
+    "manufacturer": "联合外域",
+    "role": "初级 / 轻型货运",
+    "size": "小型",
+    "dimensions": "21.5 m × 18 m × 9 m"
+  },
+  {
+    "id": "gpt-home:C.O. MUSTANG BETA",
+    "nameEnglish": "C.O. Mustang Beta",
+    "nameChinese": "野马 贝塔",
+    "manufacturer": "联合外域",
+    "role": "探路",
+    "size": "小型",
+    "dimensions": "21.5 m × 18 m × 9 m"
+  },
+  {
+    "id": "gpt-home:C.O. MUSTANG DELTA",
+    "nameEnglish": "C.O. Mustang Delta",
+    "nameChinese": "野马 德尔塔",
+    "manufacturer": "联合外域",
+    "role": "轻型战斗机",
+    "size": "小型",
+    "dimensions": "21.5 m × 18 m × 9 m"
+  },
+  {
+    "id": "gpt-home:C.O. MUSTANG GAMMA",
+    "nameEnglish": "C.O. Mustang Gamma",
+    "nameChinese": "野马 伽马",
+    "manufacturer": "联合外域",
+    "role": "竞速",
+    "size": "小型",
+    "dimensions": "21.5 m × 18 m × 9 m"
+  },
+  {
+    "id": "gpt-home:C.O. MUSTANG OMEGA",
+    "nameEnglish": "C.O. Mustang Omega",
+    "nameChinese": "野马 欧米伽",
+    "manufacturer": "联合外域",
+    "role": "竞速",
+    "size": "小型",
+    "dimensions": "21.5 m × 18 m × 9 m"
+  },
+  {
+    "id": "gpt-home:AEGIS IDRIS-M",
+    "nameEnglish": "Aegis Idris-M",
+    "nameChinese": "伊德里斯-M",
+    "manufacturer": "圣盾动力",
+    "role": "护卫舰",
+    "size": "超大型",
+    "dimensions": "243 m × 127 m × 57.5 m"
+  },
+  {
+    "id": "gpt-home:AEGIS IDRIS-P",
+    "nameEnglish": "Aegis Idris-P",
+    "nameChinese": "伊德里斯-P",
+    "manufacturer": "圣盾动力",
+    "role": "护卫舰",
+    "size": "超大型",
+    "dimensions": "243 m × 127 m × 57.5 m"
+  },
+  {
+    "id": "gpt-home:RSI PERSEUS",
+    "nameEnglish": "RSI Perseus",
+    "nameChinese": "英仙座",
+    "manufacturer": "罗伯茨航天工业",
+    "role": "重型炮艇",
+    "size": "大型",
+    "dimensions": "100 m × 50 m × 25 m"
+  },
+  {
+    "id": "gpt-home:C.O. NOMAD",
+    "nameEnglish": "C.O. Nomad",
+    "nameChinese": "游牧者",
+    "manufacturer": "联合外域",
+    "role": "初级 / 轻型货运",
+    "size": "小型",
+    "dimensions": "27 m × 19 m × 10 m"
+  },
+  {
+    "id": "gpt-home:CRUSADER ARES STAR FIGHTER INFERNO",
+    "nameEnglish": "Crusader Ares Star Fighter Inferno",
+    "nameChinese": "战神 星际战斗机 地狱火",
+    "manufacturer": "十字军工业",
+    "role": "重型战斗机",
+    "size": "中型",
+    "dimensions": "30 m × 27 m × 6 m"
+  },
+  {
+    "id": "gpt-home:CRUSADER ARES STAR FIGHTER ION",
+    "nameEnglish": "Crusader Ares Star Fighter Ion",
+    "nameChinese": "战神 星际战斗机 离子光",
+    "manufacturer": "十字军工业",
+    "role": "重型战斗机",
+    "size": "中型",
+    "dimensions": "30 m × 27 m × 6 m"
+  },
+  {
+    "id": "gpt-home:ESPERIA GLAIVE",
+    "nameEnglish": "Esperia Glaive",
+    "nameChinese": "长刀",
+    "manufacturer": "埃斯佩里亚",
+    "role": "中型战斗机",
+    "size": "中型",
+    "dimensions": "33 m × 24 m × 9 m"
+  },
+  {
+    "id": "gpt-home:RSI SALVATION",
+    "nameEnglish": "RSI Salvation",
+    "nameChinese": "拯救",
+    "manufacturer": "罗伯茨航天工业",
+    "role": "初级 / 轻型回收",
+    "size": "小型",
+    "dimensions": "14.5 m × 8.5 m × 4 m"
+  },
+  {
+    "id": "gpt-home:RSI ZEUS MK II CL",
+    "nameEnglish": "RSI Zeus Mk II CL",
+    "nameChinese": "宙斯 Mk II CL",
+    "manufacturer": "罗伯茨航天工业",
+    "role": "中型货运",
+    "size": "中型",
+    "dimensions": "46 m × 35 m × 9 m"
+  },
+  {
+    "id": "gpt-home:RSI ZEUS MK II ES",
+    "nameEnglish": "RSI Zeus Mk II ES",
+    "nameChinese": "宙斯 Mk II ES",
+    "manufacturer": "罗伯茨航天工业",
+    "role": "远征",
+    "size": "中型",
+    "dimensions": "46 m × 35 m × 9 m"
+  },
+  {
+    "id": "gpt-home:MISC FREELANCER",
+    "nameEnglish": "MISC Freelancer",
+    "nameChinese": "自由枪骑兵",
+    "manufacturer": "武藏株式会社",
+    "role": "轻型货运",
+    "size": "中型",
+    "dimensions": "38 m × 23.5 m × 9.5 m"
+  },
+  {
+    "id": "gpt-home:MISC FREELANCER DUR",
+    "nameEnglish": "MISC Freelancer DUR",
+    "nameChinese": "自由枪骑兵 DUR",
+    "manufacturer": "武藏株式会社",
+    "role": "远征",
+    "size": "中型",
+    "dimensions": "38 m × 23.5 m × 9.5 m"
+  },
+  {
+    "id": "gpt-home:MISC FREELANCER MAX",
+    "nameEnglish": "MISC Freelancer MAX",
+    "nameChinese": "自由枪骑兵 MAX",
+    "manufacturer": "武藏株式会社",
+    "role": "中型货运",
+    "size": "中型",
+    "dimensions": "38 m × 34 m × 9.5 m"
+  },
+  {
+    "id": "gpt-home:MISC FREELANCER MIS",
+    "nameEnglish": "MISC Freelancer MIS",
+    "nameChinese": "自由枪骑兵 MIS",
+    "manufacturer": "武藏株式会社",
+    "role": "炮艇",
+    "size": "中型",
+    "dimensions": "38 m × 23.5 m × 9.5 m"
+  },
+  {
+    "id": "gpt-home:ANVIL C8 PISCES",
+    "nameEnglish": "Anvil C8 Pisces",
+    "nameChinese": "C8 双鱼座",
+    "manufacturer": "铁砧航天",
+    "role": "探路",
+    "size": "寄生/微型",
+    "dimensions": "16 m × 12 m × 8 m"
+  },
+  {
+    "id": "gpt-home:ANVIL C8R PISCES RESCUE",
+    "nameEnglish": "Anvil C8R Pisces Rescue",
+    "nameChinese": "C8R 双鱼座 救护",
+    "manufacturer": "铁砧航天",
+    "role": "医疗",
+    "size": "寄生/微型",
+    "dimensions": "16 m × 12 m × 8 m"
+  },
+  {
+    "id": "gpt-home:ANVIL C8X PISCES EXPEDITION",
+    "nameEnglish": "Anvil C8X Pisces Expedition",
+    "nameChinese": "C8X 双鱼座 远征",
+    "manufacturer": "铁砧航天",
+    "role": "探路",
+    "size": "寄生/微型",
+    "dimensions": "16 m × 12 m × 8 m"
+  },
+  {
+    "id": "gpt-home:ANVIL F7A HORNET MK I",
+    "nameEnglish": "Anvil F7A Hornet Mk I",
+    "nameChinese": "F7A 大黄蜂 Mk I",
+    "manufacturer": "铁砧航天",
+    "role": "中型战斗机",
+    "size": "小型",
+    "dimensions": "28.25 m × 25.5 m × 7.5 m"
+  },
+  {
+    "id": "gpt-home:ANVIL F7A HORNET MK II",
+    "nameEnglish": "Anvil F7A Hornet Mk II",
+    "nameChinese": "F7A 大黄蜂 Mk II",
+    "manufacturer": "铁砧航天",
+    "role": "中型战斗机",
+    "size": "小型",
+    "dimensions": "22.5 m × 22 m × 6.5 m"
+  },
+  {
+    "id": "gpt-home:ANVIL F7C HORNET WILDFIRE MK I",
+    "nameEnglish": "Anvil F7C Hornet Wildfire Mk I",
+    "nameChinese": "F7C 大黄蜂 野火 Mk I",
+    "manufacturer": "铁砧航天",
+    "role": "中型战斗机",
+    "size": "小型",
+    "dimensions": "28.25 m × 25.5 m × 7.5 m"
+  },
+  {
+    "id": "gpt-home:ANVIL F7C HORNET MK I",
+    "nameEnglish": "Anvil F7C Hornet Mk I",
+    "nameChinese": "F7C 大黄蜂 Mk I",
+    "manufacturer": "铁砧航天",
+    "role": "中型战斗机",
+    "size": "小型",
+    "dimensions": "28.25 m × 25.5 m × 7.5 m"
+  },
+  {
+    "id": "gpt-home:ANVIL F7C HORNET MK II",
+    "nameEnglish": "Anvil F7C Hornet Mk II",
+    "nameChinese": "F7C 大黄蜂 Mk II",
+    "manufacturer": "铁砧航天",
+    "role": "中型战斗机",
+    "size": "小型",
+    "dimensions": "22.5 m × 22 m × 6.5 m"
+  },
+  {
+    "id": "gpt-home:ANVIL F7C-M SUPER HORNET MK I",
+    "nameEnglish": "Anvil F7C-M Super Hornet Mk I",
+    "nameChinese": "F7C-M 超级大黄蜂 Mk I",
+    "manufacturer": "铁砧航天",
+    "role": "中型战斗机",
+    "size": "小型",
+    "dimensions": "28.25 m × 25.5 m × 7.5 m"
+  },
+  {
+    "id": "gpt-home:ANVIL F7C-M SUPER HORNET MK II",
+    "nameEnglish": "Anvil F7C-M Super Hornet Mk II",
+    "nameChinese": "F7C-M 超级大黄蜂 Mk II",
+    "manufacturer": "铁砧航天",
+    "role": "中型战斗机",
+    "size": "小型",
+    "dimensions": "24 m × 24 m × 6.5 m"
+  },
+  {
+    "id": "gpt-home:ANVIL F7C-M HORNET HEARTSEEKER MK I",
+    "nameEnglish": "Anvil F7C-M Hornet Heartseeker Mk I",
+    "nameChinese": "F7C-M 大黄蜂 寻心者 Mk I",
+    "manufacturer": "铁砧航天",
+    "role": "中型战斗机",
+    "size": "小型",
+    "dimensions": "28.25 m × 25.5 m × 7.5 m"
+  },
+  {
+    "id": "gpt-home:ANVIL F7C-M HORNET HEARTSEEKER MK II",
+    "nameEnglish": "Anvil F7C-M Hornet Heartseeker Mk II",
+    "nameChinese": "F7C-M 大黄蜂 寻心者 Mk II",
+    "manufacturer": "铁砧航天",
+    "role": "中型战斗机",
+    "size": "小型",
+    "dimensions": "24 m × 24 m × 6.5 m"
+  },
+  {
+    "id": "gpt-home:ANVIL F7C-R HORNET TRACKER MK I",
+    "nameEnglish": "Anvil F7C-R Hornet Tracker Mk I",
+    "nameChinese": "F7C-R 大黄蜂 追踪者 Mk I",
+    "manufacturer": "铁砧航天",
+    "role": "探路",
+    "size": "小型",
+    "dimensions": "28.25 m × 25.5 m × 7.5 m"
+  },
+  {
+    "id": "gpt-home:ANVIL F7C-R HORNET TRACKER MK II",
+    "nameEnglish": "Anvil F7C-R Hornet Tracker Mk II",
+    "nameChinese": "F7C-R 大黄蜂 追踪者 Mk II",
+    "manufacturer": "铁砧航天",
+    "role": "探路",
+    "size": "小型",
+    "dimensions": "22.5 m × 22 m × 6.5 m"
+  },
+  {
+    "id": "gpt-home:ANVIL F7C-S HORNET GHOST MK I",
+    "nameEnglish": "Anvil F7C-S Hornet Ghost Mk I",
+    "nameChinese": "F7C-S 大黄蜂 幽灵 Mk I",
+    "manufacturer": "铁砧航天",
+    "role": "隐形战斗机",
+    "size": "小型",
+    "dimensions": "28.25 m × 25.5 m × 7.5 m"
+  },
+  {
+    "id": "gpt-home:ANVIL F7C-S HORNET GHOST MK II",
+    "nameEnglish": "Anvil F7C-S Hornet Ghost Mk II",
+    "nameChinese": "F7C-S 大黄蜂 幽灵 Mk II",
+    "manufacturer": "铁砧航天",
+    "role": "隐形战斗机",
+    "size": "小型",
+    "dimensions": "22.5 m × 22 m × 6.5 m"
+  },
+  {
+    "id": "gpt-home:ANVIL F8A LIGHTNING",
+    "nameEnglish": "Anvil F8A Lightning",
+    "nameChinese": "F8A 闪电",
+    "manufacturer": "铁砧航天",
+    "role": "重型战斗机",
+    "size": "小型",
+    "dimensions": "26 m × 25 m × 8 m"
+  },
+  {
+    "id": "gpt-home:ANVIL F8C LIGHTNING",
+    "nameEnglish": "Anvil F8C Lightning",
+    "nameChinese": "F8C 闪电",
+    "manufacturer": "铁砧航天",
+    "role": "重型战斗机",
+    "size": "小型",
+    "dimensions": "26 m × 25 m × 8 m"
+  },
+  {
+    "id": "gpt-home:ANVIL F8C LIGHTNING EXECUTIVE EDITION",
+    "nameEnglish": "Anvil F8C Lightning Executive Edition",
+    "nameChinese": "F8C 闪电 行政版",
+    "manufacturer": "铁砧航天",
+    "role": "重型战斗机",
+    "size": "小型",
+    "dimensions": "26 m × 25 m × 8 m"
+  },
+  {
+    "id": "gpt-home:KRUGER L-21 WOLF",
+    "nameEnglish": "Kruger L-21 Wolf",
+    "nameChinese": "L-21 狼式",
+    "manufacturer": "克鲁格星际",
+    "role": "轻型战斗机",
+    "size": "小型",
+    "dimensions": "12 m × 5.25 m × 3 m"
+  },
+  {
+    "id": "gpt-home:KRUGER L-22 ALPHA WOLF",
+    "nameEnglish": "Kruger L-22 Alpha Wolf",
+    "nameChinese": "L-22 头狼",
+    "manufacturer": "克鲁格星际",
+    "role": "轻型战斗机",
+    "size": "小型",
+    "dimensions": "12 m × 5.25 m × 3 m"
+  },
+  {
+    "id": "gpt-home:ORIGIN M50 INTERCEPTOR",
+    "nameEnglish": "Origin M50 Interceptor",
+    "nameChinese": "M50 截击机",
+    "manufacturer": "起源跃动",
+    "role": "竞速",
+    "size": "寄生/微型",
+    "dimensions": "11.5 m × 11 m × 3.5 m"
+  },
+  {
+    "id": "gpt-home:ORIGIN M80",
+    "nameEnglish": "Origin M80",
+    "nameChinese": "M80",
+    "manufacturer": "起源跃动",
+    "role": "重型战斗机",
+    "size": "小型",
+    "dimensions": "11.5 m × 11 m × 3.5 m"
+  },
+  {
+    "id": "gpt-home:ARGO MPUV CARGO",
+    "nameEnglish": "Argo MPUV Cargo",
+    "nameChinese": "MPUV 货运",
+    "manufacturer": "南船座宇航",
+    "role": "轻型货运",
+    "size": "寄生/微型",
+    "dimensions": "10.5 m × 9 m × 5 m"
+  },
+  {
+    "id": "gpt-home:ARGO MPUV TRACTOR",
+    "nameEnglish": "Argo MPUV Tractor",
+    "nameChinese": "MPUV 牵引",
+    "manufacturer": "南船座宇航",
+    "role": "轻型货运",
+    "size": "寄生/微型",
+    "dimensions": "10.5 m × 9 m × 5.5 m"
+  },
+  {
+    "id": "gpt-home:ARGO MPUV PERSONNEL",
+    "nameEnglish": "Argo MPUV Personnel",
+    "nameChinese": "MPUV 载人",
+    "manufacturer": "南船座宇航",
+    "role": "客运",
+    "size": "寄生/微型",
+    "dimensions": "10.5 m × 9 m × 5 m"
+  },
+  {
+    "id": "gpt-home:KRUGER P-52 MERLIN",
+    "nameEnglish": "Kruger P-52 Merlin",
+    "nameChinese": "P-52 梅林",
+    "manufacturer": "克鲁格星际",
+    "role": "寄生战斗机",
+    "size": "寄生/微型",
+    "dimensions": "12 m × 5.25 m × 3 m"
+  },
+  {
+    "id": "gpt-home:KRUGER P-72 ARCHIMEDES",
+    "nameEnglish": "Kruger P-72 Archimedes",
+    "nameChinese": "P-72 阿基米德",
+    "manufacturer": "克鲁格星际",
+    "role": "竞速",
+    "size": "寄生/微型",
+    "dimensions": "12 m × 5.25 m × 3 m"
+  },
+  {
+    "id": "gpt-home:KRUGER P-72 ARCHIMEDES EMERALD",
+    "nameEnglish": "Kruger P-72 Archimedes Emerald",
+    "nameChinese": "P-72 阿基米德 翡翠绿",
+    "manufacturer": "克鲁格星际",
+    "role": "竞速",
+    "size": "寄生/微型",
+    "dimensions": "12 m × 5.25 m × 3 m"
+  },
+  {
+    "id": "gpt-home:ARGO SRV",
+    "nameEnglish": "Argo SRV",
+    "nameChinese": "SRV",
+    "manufacturer": "南船座宇航",
+    "role": "救援",
+    "size": "中型",
+    "dimensions": "31.5 m × 21.5 m × 9.5 m"
+  }
+]

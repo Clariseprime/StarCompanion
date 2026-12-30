@@ -1,0 +1,338 @@
+[
+  {
+    "NameChinese": "赫斯顿",
+    "NameEnglish": "Hurston",
+    "System": "斯坦顿星系",
+    "Type": "行星",
+    "Region": "斯坦顿星系"
+  },
+  {
+    "NameChinese": "罗威尔",
+    "NameEnglish": "Lorville",
+    "System": "斯坦顿星系",
+    "Type": "城市",
+    "Region": "赫斯顿"
+  },
+  {
+    "NameChinese": "蒂莎空港",
+    "NameEnglish": "Teasa Spaceport",
+    "System": "斯坦顿星系",
+    "Type": "空港",
+    "Region": "罗威尔"
+  },
+  {
+    "NameChinese": "埃弗勒斯空间站",
+    "NameEnglish": "Everus Harbor",
+    "System": "斯坦顿星系",
+    "Type": "空间站",
+    "Region": "赫斯顿轨道"
+  },
+  {
+    "NameChinese": "阿伯丁",
+    "NameEnglish": "Aberdeen",
+    "System": "斯坦顿星系",
+    "Type": "卫星",
+    "Region": "赫斯顿"
+  },
+  {
+    "NameChinese": "艾瑞尔",
+    "NameEnglish": "Arial",
+    "System": "斯坦顿星系",
+    "Type": "卫星",
+    "Region": "赫斯顿"
+  },
+  {
+    "NameChinese": "依塔",
+    "NameEnglish": "Ita",
+    "System": "斯坦顿星系",
+    "Type": "卫星",
+    "Region": "赫斯顿"
+  },
+  {
+    "NameChinese": "玛格达",
+    "NameEnglish": "Magda",
+    "System": "斯坦顿星系",
+    "Type": "卫星",
+    "Region": "赫斯顿"
+  },
+  {
+    "NameChinese": "十字军",
+    "NameEnglish": "Crusader",
+    "System": "斯坦顿星系",
+    "Type": "行星",
+    "Region": "斯坦顿星系"
+  },
+  {
+    "NameChinese": "奥里森",
+    "NameEnglish": "Orison",
+    "System": "斯坦顿星系",
+    "Type": "城市",
+    "Region": "十字军"
+  },
+  {
+    "NameChinese": "炽天使空间站",
+    "NameEnglish": "Seraphim Station",
+    "System": "斯坦顿星系",
+    "Type": "空间站",
+    "Region": "十字军轨道"
+  },
+  {
+    "NameChinese": "赛琳",
+    "NameEnglish": "Cellin",
+    "System": "斯坦顿星系",
+    "Type": "卫星",
+    "Region": "十字军"
+  },
+  {
+    "NameChinese": "戴玛尔",
+    "NameEnglish": "Daymar",
+    "System": "斯坦顿星系",
+    "Type": "卫星",
+    "Region": "十字军"
+  },
+  {
+    "NameChinese": "耶拉",
+    "NameEnglish": "Yela",
+    "System": "斯坦顿星系",
+    "Type": "卫星",
+    "Region": "十字军"
+  },
+  {
+    "NameChinese": "六角湾",
+    "NameEnglish": "GrimHEX",
+    "System": "斯坦顿星系",
+    "Type": "空间站",
+    "Region": "耶拉"
+  },
+  {
+    "NameChinese": "弧光星",
+    "NameEnglish": "ArcCorp",
+    "System": "斯坦顿星系",
+    "Type": "行星",
+    "Region": "斯坦顿星系"
+  },
+  {
+    "NameChinese": "18区",
+    "NameEnglish": "Area18",
+    "System": "斯坦顿星系",
+    "Type": "城市",
+    "Region": "弧光星"
+  },
+  {
+    "NameChinese": "拜基尼空间站",
+    "NameEnglish": "Baijini Point",
+    "System": "斯坦顿星系",
+    "Type": "空间站",
+    "Region": "弧光星轨道"
+  },
+  {
+    "NameChinese": "莉瑞雅",
+    "NameEnglish": "Lyria",
+    "System": "斯坦顿星系",
+    "Type": "卫星",
+    "Region": "弧光星"
+  },
+  {
+    "NameChinese": "瓦菈",
+    "NameEnglish": "Wala",
+    "System": "斯坦顿星系",
+    "Type": "卫星",
+    "Region": "弧光星"
+  },
+  {
+    "NameChinese": "微科星",
+    "NameEnglish": "microTech",
+    "System": "斯坦顿星系",
+    "Type": "行星",
+    "Region": "斯坦顿星系"
+  },
+  {
+    "NameChinese": "新巴贝奇",
+    "NameEnglish": "New Babbage",
+    "System": "斯坦顿星系",
+    "Type": "城市",
+    "Region": "微科星"
+  },
+  {
+    "NameChinese": "特雷斯勒空间站",
+    "NameEnglish": "Port Tressler",
+    "System": "斯坦顿星系",
+    "Type": "空间站",
+    "Region": "微科星轨道"
+  },
+  {
+    "NameChinese": "卡利俄佩",
+    "NameEnglish": "Calliope",
+    "System": "斯坦顿星系",
+    "Type": "卫星",
+    "Region": "微科星"
+  },
+  {
+    "NameChinese": "克利俄",
+    "NameEnglish": "Clio",
+    "System": "斯坦顿星系",
+    "Type": "卫星",
+    "Region": "微科星"
+  },
+  {
+    "NameChinese": "欧忒耳佩",
+    "NameEnglish": "Euterpe",
+    "System": "斯坦顿星系",
+    "Type": "卫星",
+    "Region": "微科星"
+  },
+  {
+    "NameChinese": "派罗 I",
+    "NameEnglish": "Pyro I",
+    "System": "派罗星系",
+    "Type": "行星",
+    "Region": "派罗星系"
+  },
+  {
+    "NameChinese": "派罗 V",
+    "NameEnglish": "Pyro V",
+    "System": "派罗星系",
+    "Type": "行星",
+    "Region": "派罗星系"
+  },
+  {
+    "NameChinese": "派罗 IV",
+    "NameEnglish": "Pyro IV",
+    "System": "派罗星系",
+    "Type": "卫星",
+    "Region": "派罗 V"
+  },
+  {
+    "NameChinese": "废墟空间站",
+    "NameEnglish": "Ruin Station",
+    "System": "派罗星系",
+    "Type": "空间站",
+    "Region": "派罗 VI 轨道"
+  },
+  {
+    "NameChinese": "死局空间站",
+    "NameEnglish": "Checkmate Station",
+    "System": "派罗星系",
+    "Type": "空间站",
+    "Region": "派罗 II L4"
+  },
+  {
+    "NameChinese": "轨道讣闻空间站",
+    "NameEnglish": "Orbituary",
+    "System": "派罗星系",
+    "Type": "空间站",
+    "Region": "派罗 III 轨道"
+  },
+  {
+    "NameChinese": "补丁城",
+    "NameEnglish": "Patch City",
+    "System": "派罗星系",
+    "Type": "空间站",
+    "Region": "派罗 III L3"
+  },
+  {
+    "NameChinese": "煤气灯站",
+    "NameEnglish": "Gaslight",
+    "System": "派罗星系",
+    "Type": "空间站",
+    "Region": "派罗 V L2"
+  },
+  {
+    "NameChinese": "鼠窝站",
+    "NameEnglish": "Rat’s Nest",
+    "System": "派罗星系",
+    "Type": "空间站",
+    "Region": "派罗 V L5"
+  },
+  {
+    "NameChinese": "终局站",
+    "NameEnglish": "Endgame",
+    "System": "派罗星系",
+    "Type": "空间站",
+    "Region": "派罗 VI L3"
+  },
+  {
+    "NameChinese": "惠美加油站",
+    "NameEnglish": "Megumi Refueling",
+    "System": "派罗星系",
+    "Type": "空间站",
+    "Region": "派罗 VI L5"
+  },
+  {
+    "NameChinese": "星光服务站",
+    "NameEnglish": "Starlight Service Station",
+    "System": "派罗星系",
+    "Type": "空间站",
+    "Region": "派罗 III L1"
+  },
+  {
+    "NameChinese": "罗德燃料与补给站",
+    "NameEnglish": "Rod’s Fuel ’N Supplies",
+    "System": "派罗星系",
+    "Type": "空间站",
+    "Region": "派罗 V L4"
+  },
+  {
+    "NameChinese": "达德利父女站",
+    "NameEnglish": "Dudley & Daughters",
+    "System": "派罗星系",
+    "Type": "空间站",
+    "Region": "派罗 VI L4"
+  },
+  {
+    "NameChinese": "德拉玛",
+    "NameEnglish": "Delamar",
+    "System": "尼克斯星系",
+    "Type": "小行星",
+    "Region": "冰川环带"
+  },
+  {
+    "NameChinese": "冰川环带",
+    "NameEnglish": "Glaciem Ring",
+    "System": "尼克斯星系",
+    "Type": "小行星带",
+    "Region": "尼克斯（恒星）"
+  },
+  {
+    "NameChinese": "基格小行星带",
+    "NameEnglish": "Keeger Belt",
+    "System": "尼克斯星系",
+    "Type": "小行星带",
+    "Region": "尼克斯（恒星）"
+  },
+  {
+    "NameChinese": "列夫斯基",
+    "NameEnglish": "Levski",
+    "System": "尼克斯星系",
+    "Type": "着陆区",
+    "Region": "德拉玛"
+  },
+  {
+    "NameChinese": "人民服务空间站 阿尔法",
+    "NameEnglish": "People’s Service Station Alpha",
+    "System": "尼克斯星系",
+    "Type": "服务站",
+    "Region": "基格小行星带"
+  },
+  {
+    "NameChinese": "人民服务空间站 德尔塔",
+    "NameEnglish": "People’s Service Station Delta",
+    "System": "尼克斯星系",
+    "Type": "服务站",
+    "Region": "基格小行星带"
+  },
+  {
+    "NameChinese": "人民服务空间站 拉姆达",
+    "NameEnglish": "People’s Service Station Lambda",
+    "System": "尼克斯星系",
+    "Type": "服务站",
+    "Region": "基格小行星带"
+  },
+  {
+    "NameChinese": "人民服务空间站 西塔",
+    "NameEnglish": "People’s Service Station Theta",
+    "System": "尼克斯星系",
+    "Type": "服务站",
+    "Region": "基格小行星带"
+  }
+]
